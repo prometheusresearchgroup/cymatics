@@ -1,0 +1,184 @@
+{
+  "pilot": "engine1_chladni_multimode",
+  "date_run": "2026-05-26 21:20:53 UTC",
+  "config": {
+    "n_sides": 24,
+    "n_radial": 32,
+    "boundary_resolution": 16,
+    "n_modes_solved": 80
+  },
+  "elements": [
+    {
+      "n_cipher_modes": 2,
+      "n_modes_used": 2,
+      "n_missing": 0,
+      "missing": [],
+      "common_node_area_frac": 0.12667478684531058,
+      "Z": 1,
+      "symbol": "H",
+      "cipher_modes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "png": "/root/rhetroiluso/Time Ledger Theory/Cipher/v13/analyses/elements/001_H/engine1_chladni_multimode/multimode_001_H.png"
+    },
+    {
+      "n_cipher_modes": 4,
+      "n_modes_used": 4,
+      "n_missing": 0,
+      "missing": [],
+      "common_node_area_frac": 0.10864799025578563,
+      "Z": 6,
+      "symbol": "C",
+      "cipher_modes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "png": "/root/rhetroiluso/Time Ledger Theory/Cipher/v13/analyses/elements/006_C/engine1_chladni_multimode/multimode_006_C.png"
+    },
+    {
+      "n_cipher_modes": 6,
+      "n_modes_used": 6,
+      "n_missing": 0,
+      "missing": [],
+      "common_node_area_frac": 0.10133982947624848,
+      "Z": 26,
+      "symbol": "Fe",
+      "cipher_modes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "png": "/root/rhetroiluso/Time Ledger Theory/Cipher/v13/analyses/elements/026_Fe/engine1_chladni_multimode/multimode_026_Fe.png"
+    },
+    {
+      "n_cipher_modes": 8,
+      "n_modes_used": 8,
+      "n_missing": 0,
+      "missing": [],
+      "common_node_area_frac": 0.09939098660170524,
+      "Z": 79,
+      "symbol": "Au",
+      "cipher_modes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "png": "/root/rhetroiluso/Time Ledger Theory/Cipher/v13/analyses/elements/079_Au/engine1_chladni_multimode/multimode_079_Au.png"
+    },
+    {
+      "n_cipher_modes": 8,
+      "n_modes_used": 8,
+      "n_missing": 0,
+      "missing": [],
+      "common_node_area_frac": 0.09939098660170524,
+      "Z": 92,
+      "symbol": "U",
+      "cipher_modes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "png": "/root/rhetroiluso/Time Ledger Theory/Cipher/v13/analyses/elements/092_U/engine1_chladni_multimode/multimode_092_U.png"
+    }
+  ]
+}

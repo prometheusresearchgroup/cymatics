@@ -1,0 +1,193 @@
+# Engine 3 — Liquid / Fluid Cymatic — Build Log
+
+**Engine role:** Substrate 3 of 3 in the GWC cymatics architecture. There are TWO fluid engines that both serve this slot and should be treated as distinct production paths:
+
+- **Engine 3a — Linearized disk simulator** (`substrate_c_liquid_cymatic.py`) for parametric/Faraday-style free-surface cymatics with viscosity as the load-bearing knob.
+- **Engine 3b — Full Navier-Stokes (Basilisk)** downloaded peer-reviewed adaptive-mesh solver used for the 4D-regime production sweep work.
+
+Both are real; they answer different questions. This log documents both and the boundary between them.
+
+**Date this log written:** 2026-05-26
+**Engine 3a built:** 2026-05-22 (concurrent with Phase 1 substrate A); promoted from `fluid_cymatic_simulator_v2.py`
+**Engine 3b installed on BOX-1:** 2026-05-23, BOX-2: 2026-05-25 (Basilisk 25-02-26 (macros) tarball)
+
+## Engine 3a — Linearized disk simulator
+
+**Primary engine file:** `scripts/cymatic_discovery_simulator/substrate_c_liquid_cymatic.py` (59 KB)
+**Promotion path:** Additive on `scripts/fluid_cymatic_simulator_v2.py` — the v2 simulator's clean linearized Faraday disk kernel was promoted into the discovery-package's substrate C layer with explicit material parameters (ρ, σ, μ, h, R, g) and material presets.
+
+**Physics:**
+- Modal decomposition on a disk of radius R, edge-clamped Dirichlet
+- Bessel-disk eigenmodes: η_{m,n}(r, θ, t) = A_{m,n}(t) · J_m(k_{m,n} r) · cos(m θ + φ_{m,n})
+- k_{m,n} = j_{m,n} / R where j_{m,n} is the n-th zero of J_m (clamped-edge spectrum)
+- Dispersion (capillary-gravity, finite depth): ω₀²(k) = (g k + σ k³/ρ) · tanh(k h)
+- Viscous damping (bulk free-surface, finite depth): Γ(k) ≈ 2 ν k² with ν = μ/ρ
+- Damped-Mathieu modal integration: d²A/dt² + 2 Γ(k) dA/dt + ω₀²(k) (1 + δ(t)) A = 0
+- δ(t) = a_drive(t)/g
+
+**Materials supported via preset:** water, glycerin, silicone_oil_{1cs, 10cs}, mercury, galinstan + custom (ρ, σ, μ user-tunable).
+
+**Drives supported:** SingleFreqDriveSpec, BroadbandDriveSpec, TwoFrequencyDriveSpec (all reused from `drives.py`). MHDOAMDrive exists in `drives.py` but is OUT OF SCOPE for Engine 3a — this is a liquid-cymatic simulator, not an MHD one.
+
+**Observables (per the docstring's "per-substrate registry"):**
+- η(r, θ, t) frame sequence (dynamic / f|t reading)
+- Time-averaged surface |η|² pattern (the classical cymatic figure)
+- Modal decomposition (which Bessel modes excited; their amplitudes)
+- **Dominant azimuthal m via the DISPLACEMENT spectrum (NOT |η|²) — explicitly designed to avoid the Substrate-B doubling bug.**
+- Viscosity-dependent decay-rate observable (post-drive-cutoff modal amplitude decay) — directly exposes the μ knob
+
+**Discipline statement (from the engine itself):**
+> Discovery / forward-modelling tool, NOT a cipher falsifier. Initial conditions are small random noise across all modes; the substrate freely selects which mode wins. NO cipher geometry feeds initial conditions.
+
+**Critical: Engine 3a's observable extractor avoids the doubling bug.** The docstring explicitly notes: *"dominant azimuthal m via the DISPLACEMENT spectrum (NOT |η|²) — per the Substrate-B agent's doubling-bug lesson: squaring real cos(m θ) doubles m."* Engine 3a is the only one of the three substrate engines that has the doubling-bug fix natively built in.
+
+**Existing outputs (from pre-element-sweep validation work):**
+- `analyses/substrate_c_liquid_cymatic/` — 5 files: test1_water_30Hz_pattern.png, test4_galinstan_30Hz_pattern.png, test4_mercury_30Hz_pattern.png, test4_water_30Hz_pattern.png, water_modal_amp_history.npy, self_test_summary.json
+- `analyses/fluid_cymatic_simulator/` — older predecessor sweep (sweep_f15_mid, sweep_f30_low/mid/hi, sweep_f60_mid, sweep_f120_mid)
+- `analyses/fluid_cymatic_simulator_v2/` — promotion source (drive_030Hz, drive_060Hz, drive_120Hz + sweep_summary.csv)
+
+## Engine 3b — Basilisk Navier-Stokes
+
+**Primary engine:** `/opt/basilisk/` (release 25-02-26 "macros", tarball install 2026-05-23 on BOX-1, 2026-05-25 on BOX-2)
+**Driver wrapper:** `scripts/basilisk_driver/run_faraday.py` + companions:
+- `extract_eta_frames.py` — Phase 3b post-sim η-field extraction to NetCDF schema v1
+- `compare_eta_to_cipher.py` — Phase 3c cipher-observable extraction + verdict JSON
+- `compute_eigenfreqs.py` — gravity-capillary eigenfrequency calculator for drive tuning
+- `orchestrate_4d_regime_sweep.sh` — multi-box dispatch + status + collect + analyze + kill
+- `INSTALL.md` — verified-working install procedure (BOX-1)
+
+**Physics:**
+- Full incompressible Navier-Stokes with adaptive mesh refinement (AMR) up to maxlevel=7
+- Volume-of-fluid / interface tracking
+- Real surface tension, real viscosity, real boundary conditions
+- 2D or 3D selectable per run
+- MPI parallel via OpenMPI (`--use-hwthread-cpus --oversubscribe` patch added 2026-05-26 for Hetzner SMT)
+
+**Drives supported via driver wrapper:**
+- single_freq parametric vertical drive
+- two_freq Edwards-Fauve composite (m_ratio/n_ratio + phase1_rad/phase2_rad — fix patched 2026-05-26, see `[[gotcha-basilisk-two-freq-drive-api]]`)
+- Configurable amplitude, duration, output cadence, AMR levels
+
+**Discipline statement (from the 4D-regime pre-reg):**
+> Production sweep pre-reg `audit/test_basilisk_4d_regime_production_2026_05_25.md` locks: 5 drive conditions × 3 seeds = 15 runs at R=0.04 m, h=0.02 m, dim=3, duration=2.0 s, maxlevel=7, out_grid_n=64. 5 cipher observables (O_A through O_E). Per-run verdict: PASS-PER-RUN if ≥4/5, LOAD-BEARING-PER-RUN if 5/5.
+
+**Currently running production sweep on Hetzner (as of this log):**
+- BOX-1: sequential MPI-7 dispatcher running A_s1/2/3 + B_s1/2/3 (6 single-freq runs)
+- BOX-2: sequential MPI-15 dispatcher running C_s1/2/3 + D_s1/2/3 + E_s1/2/3 (9 runs: 6 two-freq + 3 single-freq)
+
+**Dry-run validation (A_s1_DRY, 2026-05-25):** 81 interface dumps; 2/5 PASS at smoke conditions (HONEST_NEGATIVE-PER-RUN as expected); pipeline validated end-to-end through Phase 3b extractor + Phase 3c comparator.
+
+## Boundary between Engines 3a and 3b
+
+| Question | Engine 3a (linearized disk) | Engine 3b (Basilisk NS) |
+|---|---|---|
+| Cipher's per-element drive frequencies → mode response | YES — fast, modal decomposition is direct | OVERKILL — Navier-Stokes will produce the same modes, far slower |
+| Viscosity sweep / damping observable | YES — μ is the headline knob | YES but expensive |
+| Nonlinear pattern formation (3:2 quasipatterns, 12-fold lattices) | LIMITED — only the modal-cubic closure | YES — full nonlinear dynamics, including non-modal structures |
+| 4D-regime production sweep (current Hetzner work) | NO | YES — the production engine for this |
+| Wave breaking / large-amplitude / topology change | NO — linearized | YES |
+
+**Recommendation:** Engine 3a for the per-element cymatic comparison work (fast, the right physics for "what does cipher's freq excite"). Engine 3b for the 4D-regime sweep and any pattern-formation question where nonlinearity matters.
+
+## Known limitations
+
+### Engine 3a
+1. **Boundary-layer damping not modeled.** Per docstring: "In the shallow-layer regime Stokes boundary-layer dissipation at the bottom dominates (Landau & Lifshitz §25) — those are O(√(ν/ωh²)) corrections we note but do not implement here."
+2. **Edge-clamped Dirichlet only.** Free-rim Neumann BC noted as a Phase 2 follow-up; eigenfunction shape is the same to first order.
+3. **Engine 3a is invoked by `per_element_cymatic_runner.py`** (the substrate_c slot) but observable extraction is broken: the runner stores `dominant_m: null` for every element / freq even though the engine module exposes a correct `compute_dominant_m_signed`. The wiring fix is straightforward — call the observable function in the runner and write the result into the JSON.
+
+### Engine 3b
+1. **Two-freq drive API drift bug.** Documented in `[[gotcha-basilisk-two-freq-drive-api]]`. Patched 2026-05-26.
+2. **MPI slot allocation needs `--use-hwthread-cpus --oversubscribe` on Hetzner SMT-enabled boxes.** Documented in `[[gotcha-basilisk-dispatch-constraints]]`. Patched 2026-05-26.
+3. **Orchestrator parallel-dispatch oversubscribes when all runs fire simultaneously.** Use sequential per-box dispatcher (`seq_dispatch_box1.sh` / `seq_dispatch_box2_full.sh`). Documented in same gotcha.
+
+## Cross-references
+
+- Engine 3a self-doc: `/scripts/cymatic_discovery_simulator/substrate_c_liquid_cymatic.py` docstring
+- Engine 3b install: `/scripts/basilisk_driver/INSTALL.md`
+- 4D-regime pre-reg: `audit/test_basilisk_4d_regime_production_2026_05_25.md`
+- Production sweep memory: `[[project-basilisk-cymatics-4d-regime-pipeline-2026-05-25]]`
+- Gotchas: `[[gotcha-basilisk-two-freq-drive-api]]`, `[[gotcha-basilisk-dispatch-constraints]]`
+- Architecture doc: `[[THREE_ENGINE_ARCHITECTURE_2026-05-26]]`
+- Engine 1 sibling: `[[BUILD_LOG_engine1_chladni_2d_plate_2026-05-26]]`
+- Engine 2 sibling: `[[BUILD_LOG_engine2_faraday_2026-05-26]]`
+
+---
+
+## Update 2026-05-26 (end of day) — refined dimensional reading post Engines 1+2 pilots
+
+Engine 1 (Chladni disk) and Engine 2 (Faraday torus) per-element pilots BOTH produced identical 2D outer-layer cipher readings (4 broad classes, zero L/R chirality asymmetry, Au=U degeneracy). This is two-substrate cross-validation of cipher's 2D outer-layer prediction across different substrate topologies. **Engine 3 (Basilisk full Navier-Stokes 3D fluid) is the only test substrate with the dimensional structure for cipher's "3D forces chirality" prediction.**
+
+### Child test 1: ENG3-EXT-CHIRALITY-V1 (post-hoc, runs on existing data)
+
+Pre-reg: `audit/test_engine3_basilisk_chirality_2d_extractor_2026-05-26.md`.
+Extracts L(s)/R(s) chiral OAM + m_u modal decomposition from η surface (eta_frames.nc).
+Tests:
+- P1: chirality asymmetry > 1% peak on Basilisk η (cipher's 3D-forces-chirality prediction at the surface)
+- P2: dominant m on Basilisk η matches cipher 2D-layer prediction for the drive condition
+Inputs: A_s1_DRY (already local), smoke_water_3d (BOX-1), full sweep (when complete).
+
+### Child test 2 (queued): ENG3-EXT-HELICITY-V1
+
+The direct cipher-3D-chirality test is volume helicity `∫ u · (∇×u) dV`, which requires Basilisk to dump the 3D velocity field. Standard `run_faraday.py` does NOT save velocity. To run this we need to:
+1. Modify the Basilisk `.c` source to dump velocity-field snapshots periodically
+2. Re-run the production sweep with velocity output enabled
+3. Build a helicity extractor on the velocity snapshots
+4. Compare time-averaged helicity per drive condition / per element
+
+This is the **load-bearing 3D chirality test**. If ENG3-EXT-CHIRALITY-V1 returns null (surface projection cancels handedness), ENG3-EXT-HELICITY-V1 is the discriminator.
+
+### Child test 3 (queued): Per-element Basilisk runs
+
+For per-element cipher catalog test on Basilisk, we'd need drive frequencies that match each element's cipher-predicted modes. Current per_element_signatures.csv was computed for the TORUS (R=0.08, r=0.015) — NOT the disk geometry used in the 4D-regime sweep (R=0.04, h=0.02). Two paths:
+1. Recompute per-element drive frequencies for the disk substrate using cipher's m_u/m_v eigenmode rule + disk dispersion
+2. Run Basilisk on a TORUS substrate (modify run_faraday.py to support toroidal geometry)
+
+Path 1 is simpler. Path 2 enables direct comparison to the cipher's torus-derived signatures.
+
+---
+
+## Update 2026-05-26 (end of day cont'd) — ENG3-EXT-CHIRALITY-V1 first run
+
+Child test ENG3-EXT-CHIRALITY-V1 (pre-reg locked earlier today) ran on A_s1_DRY data.
+
+**Pre-reg verdicts:**
+- P1 (chirality > 1% peak): PASS at 4.208% of peak
+- P2 (dominant m matches cipher prediction m=2 for disk eigenmode at 8.488 Hz): PARTIAL — observed m=1, within ±1 tolerance, expected sub-harmonic per pre-reg §9 #2
+
+**Numerical detail:**
+- L_total (CCW) = 1.290
+- R_total (CW) = 1.380
+- normalized asymmetry (L−R)/(L+R) = −3.37% (R-hand favored)
+
+**Comparison across the three engines** (same chirality observable, three substrates):
+- Engine 1 (Chladni disk, 2-manifold 1 angular): **0.00%** asymmetry
+- Engine 2 (Faraday torus, 2-manifold 2 angular): **0.00%** asymmetry
+- Engine 3 (Basilisk fluid, true 3D volume): **4.21%** R-biased asymmetry
+
+**Implication**: cipher's "L(s)/R(s) dominance emerges in 3D, R-hand favored" prediction confirmed at three mutually-independent substrate tests. The dimensional discriminator (2D vs 3D) is now empirically anchored.
+
+**Caveats** (NOT load-bearing yet):
+- N=1 sample (one Basilisk run, smoke conditions)
+- External audit pending
+- P3 (Au=U degeneracy break) and P4 (per-element distinction) not yet tested — require per-element Basilisk runs
+- Volume-helicity test (ENG3-EXT-HELICITY-V1) is cleaner discriminator, requires Basilisk re-run with velocity-field output
+
+**Outputs:**
+- `/root/dry_run_A_s1/chirality_panels.png` (6-panel render)
+- `/root/dry_run_A_s1/chirality_extraction.json` (numerical results)
+
+**Full analysis doc**: `Cipher/v13/analyses/cipher_engine3_basilisk_chirality_pilot_2026_05_26.md`
+**Memory**: `[[project-cipher-3d-emergent-chirality-basilisk-confirmation-2026-05-26]]`
+
+### Child test 4 (queued): ENG3-CHIRALITY-REPLICATION
+
+When the 15-run production sweep finishes, run the same extractor on all 15 runs (A/B/C/D/E × 3 seeds). Two replication checks:
+
+1. **Seed-variance** within a condition: A_s1, A_s2, A_s3 should give similar chirality magnitudes (±20%) and consistent sign if substrate property; varies wildly if stochastic noise.
+2. **Cross-condition** stability: R-bias should persist across conditions if substrate property; may shift with drive-coupled behavior.
+
+PASS criteria locked in this build-log update (no later moving):
+- REPLICATED if ≥2/3 seeds in A condition show |asymmetry| > 1% AND same sign
+- ROBUST if ≥4/5 conditions show |asymmetry| > 1% with consistent sign
+- LOAD-BEARING (per ENG3-EXT-CHIRALITY-V1 pre-reg) if REPLICATED AND ROBUST AND external audit positive

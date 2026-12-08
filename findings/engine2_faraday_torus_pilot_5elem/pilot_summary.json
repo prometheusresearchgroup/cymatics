@@ -1,0 +1,208 @@
+{
+  "pilot_id": "ENG2-PE-PILOT-5",
+  "date_run": "2026-05-26 23:05:52 UTC",
+  "pre_reg": "tests/test_engine2_faraday_torus_per_element_5elem_2026-05-26.md",
+  "engine": "Engine 2 (Faraday on 3D torus, analytic eigenmodes + chiral decomp)",
+  "config": {
+    "R_major": 0.08,
+    "r_minor": 0.015,
+    "depth_h": 0.02,
+    "N_u": 256,
+    "N_v": 128
+  },
+  "thresholds": {
+    "P2_asymmetry": 0.01,
+    "P3_au_u_diff": 0.05
+  },
+  "elements": {
+    "1": {
+      "Z": 1,
+      "symbol": "H",
+      "cipher_modes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "n_cipher_modes": 2,
+      "asymmetry_max_abs": 0.0,
+      "asymmetry_max_frac_of_peak": 0.0,
+      "asymmetry_rms": 0.0,
+      "peak_intensity": 2.0000000000000004,
+      "dominant_toroidal_m": 1,
+      "unfolded_png": "/root/rhetroiluso/Time Ledger Theory/Cipher/v13/analyses/elements/001_H/engine2_faraday_torus_pilot/unfolded_uv.png",
+      "torus_3d_png": "/root/rhetroiluso/Time Ledger Theory/Cipher/v13/analyses/elements/001_H/engine2_faraday_torus_pilot/torus_3d.png"
+    },
+    "6": {
+      "Z": 6,
+      "symbol": "C",
+      "cipher_modes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "n_cipher_modes": 4,
+      "asymmetry_max_abs": 0.0,
+      "asymmetry_max_frac_of_peak": 0.0,
+      "asymmetry_rms": 0.0,
+      "peak_intensity": 7.999999999999998,
+      "dominant_toroidal_m": 1,
+      "unfolded_png": "/root/rhetroiluso/Time Ledger Theory/Cipher/v13/analyses/elements/006_C/engine2_faraday_torus_pilot/unfolded_uv.png",
+      "torus_3d_png": "/root/rhetroiluso/Time Ledger Theory/Cipher/v13/analyses/elements/006_C/engine2_faraday_torus_pilot/torus_3d.png"
+    },
+    "26": {
+      "Z": 26,
+      "symbol": "Fe",
+      "cipher_modes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "n_cipher_modes": 6,
+      "asymmetry_max_abs": 0.0,
+      "asymmetry_max_frac_of_peak": 0.0,
+      "asymmetry_rms": 0.0,
+      "peak_intensity": 17.999999999999996,
+      "dominant_toroidal_m": 3,
+      "unfolded_png": "/root/rhetroiluso/Time Ledger Theory/Cipher/v13/analyses/elements/026_Fe/engine2_faraday_torus_pilot/unfolded_uv.png",
+      "torus_3d_png": "/root/rhetroiluso/Time Ledger Theory/Cipher/v13/analyses/elements/026_Fe/engine2_faraday_torus_pilot/torus_3d.png"
+    },
+    "79": {
+      "Z": 79,
+      "symbol": "Au",
+      "cipher_modes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "n_cipher_modes": 8,
+      "asymmetry_max_abs": 0.0,
+      "asymmetry_max_frac_of_peak": 0.0,
+      "asymmetry_rms": 0.0,
+      "peak_intensity": 31.999999999999993,
+      "dominant_toroidal_m": 5,
+      "unfolded_png": "/root/rhetroiluso/Time Ledger Theory/Cipher/v13/analyses/elements/079_Au/engine2_faraday_torus_pilot/unfolded_uv.png",
+      "torus_3d_png": "/root/rhetroiluso/Time Ledger Theory/Cipher/v13/analyses/elements/079_Au/engine2_faraday_torus_pilot/torus_3d.png"
+    },
+    "92": {
+      "Z": 92,
+      "symbol": "U",
+      "cipher_modes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "n_cipher_modes": 8,
+      "asymmetry_max_abs": 0.0,
+      "asymmetry_max_frac_of_peak": 0.0,
+      "asymmetry_rms": 0.0,
+      "peak_intensity": 31.999999999999993,
+      "dominant_toroidal_m": 5,
+      "unfolded_png": "/root/rhetroiluso/Time Ledger Theory/Cipher/v13/analyses/elements/092_U/engine2_faraday_torus_pilot/unfolded_uv.png",
+      "torus_3d_png": "/root/rhetroiluso/Time Ledger Theory/Cipher/v13/analyses/elements/092_U/engine2_faraday_torus_pilot/torus_3d.png"
+    }
+  },
+  "Au_U_diff_rms_frac": 0.0,
+  "verdicts": {
+    "P1_all_modes_found": true,
+    "P2_chirality_emerges": false,
+    "P3_au_u_degeneracy_breaks": false,
+    "overall": "HONEST_NEGATIVE"
+  }
+}

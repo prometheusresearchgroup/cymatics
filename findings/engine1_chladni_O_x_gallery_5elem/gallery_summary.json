@@ -1,0 +1,170 @@
+{
+  "pilot": "engine1_chladni_O_x_gallery",
+  "date_run": "2026-05-26 21:51:47 UTC",
+  "config": {
+    "n_sides": 24,
+    "n_radial": 64,
+    "boundary_resolution": 32,
+    "n_modes_solved": 120,
+    "node_threshold_frac": 0.05
+  },
+  "elements": [
+    {
+      "Z": 1,
+      "symbol": "H",
+      "cipher_modes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "n_cipher_modes": 2,
+      "mid_radius_angular_zero_crossings": 2,
+      "estimated_dominant_angular_m": 1
+    },
+    {
+      "Z": 6,
+      "symbol": "C",
+      "cipher_modes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "n_cipher_modes": 4,
+      "mid_radius_angular_zero_crossings": 112,
+      "estimated_dominant_angular_m": 56
+    },
+    {
+      "Z": 26,
+      "symbol": "Fe",
+      "cipher_modes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "n_cipher_modes": 6,
+      "mid_radius_angular_zero_crossings": 44,
+      "estimated_dominant_angular_m": 22
+    },
+    {
+      "Z": 79,
+      "symbol": "Au",
+      "cipher_modes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "n_cipher_modes": 8,
+      "mid_radius_angular_zero_crossings": 50,
+      "estimated_dominant_angular_m": 25
+    },
+    {
+      "Z": 92,
+      "symbol": "U",
+      "cipher_modes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "n_cipher_modes": 8,
+      "mid_radius_angular_zero_crossings": 50,
+      "estimated_dominant_angular_m": 25
+    }
+  ]
+}

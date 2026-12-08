@@ -1,0 +1,36 @@
+==============================================================================
+Applications/Cymatics/audit — Index
+==============================================================================
+
+Last updated: 2026-05-26
+Path: /Time Ledger Theory/Applications/Cymatics/audit/
+
+------------------------------------------------------------------------------
+What's here
+------------------------------------------------------------------------------
+
+Audit + build logs for the three-engine GWC cymatics architecture.
+Start with THREE_ENGINE_ARCHITECTURE_2026-05-26.md for the top-level map.
+
+------------------------------------------------------------------------------
+Contents (10 files)
+------------------------------------------------------------------------------
+
+  THREE_ENGINE_ARCHITECTURE_2026-05-26.md           (     4K)  ← start here
+  BUILD_LOG_engine1_chladni_2d_plate_2026-05-26.txt (     7K)
+  BUILD_LOG_engine2_faraday_2026-05-26.txt          (     8K)
+  BUILD_LOG_engine3_fluid_2026-05-26.txt            (     9K)
+  BUILD_LOG_PHASE_1.txt                             (    14K)  Phase 1 prototype log
+  test_basilisk_4d_regime_production_2026_05_25.md  (    14K)  Basilisk 4D-regime pre-reg
+  a5b_meniscus_self_test.py                         (    18K)
+  a5b_substrate_smoke.py                            (     2K)
+  scientific_instrument_upgrades_self_test.py       (    31K)
+
+------------------------------------------------------------------------------
+Cross-references
+------------------------------------------------------------------------------
+
+  Master INDEX:           /Time Ledger Theory/INDEX.txt
+  Mapping plan:           /Time Ledger Theory/MAPPING_PLAN_2026-05-23.txt
+  Canonical state:        /Time Ledger Theory/Cipher/v13/CANONICAL_STATE.txt
+  Stale docs register:    /Time Ledger Theory/Theory/stale_docs_register.txt

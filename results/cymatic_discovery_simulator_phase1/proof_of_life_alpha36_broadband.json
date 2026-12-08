@@ -1,0 +1,168 @@
+{
+  "config": {
+    "alpha_deg": 36.0,
+    "r_over_R": 0.5791922201622681,
+    "R_m": 0.08,
+    "r_m": 0.04633537761298145,
+    "depth_m": 0.02,
+    "drive_type": "broadband",
+    "drive_label": "broadband_1.0-20.0Hz_n60_seed0",
+    "t_end_s": 20.0,
+    "dt_s": 0.002,
+    "n_u": 128,
+    "n_v": 32,
+    "m_u_max": 16,
+    "m_v_max": 6
+  },
+  "dominant_modes": [
+    {
+      "m_u": 1,
+      "m_v": 0,
+      "amp": 1.3642821992294398e-06
+    },
+    {
+      "m_u": 0,
+      "m_v": 1,
+      "amp": 1.5311648975465918e-08
+    },
+    {
+      "m_u": 3,
+      "m_v": 1,
+      "amp": 1.3827005005547811e-08
+    },
+    {
+      "m_u": 1,
+      "m_v": 1,
+      "amp": 7.366794441817756e-09
+    },
+    {
+      "m_u": 2,
+      "m_v": 0,
+      "amp": 4.1133079528881846e-09
+    },
+    {
+      "m_u": 2,
+      "m_v": 2,
+      "amp": 1.448904937588175e-09
+    },
+    {
+      "m_u": 0,
+      "m_v": 2,
+      "amp": 1.433567260772439e-09
+    },
+    {
+      "m_u": 4,
+      "m_v": 0,
+      "amp": 1.1277846669677667e-09
+    },
+    {
+      "m_u": 2,
+      "m_v": 1,
+      "amp": 4.534647375758809e-10
+    },
+    {
+      "m_u": 3,
+      "m_v": 0,
+      "amp": 3.4621738031427635e-10
+    }
+  ],
+  "peak_positions": {
+    "n_peaks": 4,
+    "toroidal_arrangement": "spiral",
+    "ngon_residual_mean": 1.5707963267948966,
+    "cipher_layer": "cone_b_spatial_polyhedron"
+  },
+  "symmetry_order": {
+    "dominant_m": 2,
+    "secondary_m": 1,
+    "prime_purity": 0.9999915697900474,
+    "spectrum_m": [
+      2.3205511749698817e-18,
+      4.669512903895487e-24,
+      5.645621460663552e-19,
+      9.534288789966194e-25,
+      1.747739294029492e-26,
+      1.3418296892548363e-25,
+      2.847857810436252e-28,
+      8.234366889897457e-27,
+      6.810894640702595e-26,
+      3.968227281124853e-27,
+      3.661810847027499e-30,
+      5.119366120408437e-29,
+      6.547031451142493e-29,
+      4.608463472737565e-31,
+      2.8926215456283693e-30,
+      4.8147967443778496e-32,
+      2.3693180340374402e-30,
+      6.039378802569457e-32,
+      1.6244868256661188e-32,
+      3.5760570942811645e-33,
+      5.5272883833435044e-33
+    ],
+    "cipher_layer": "cone_a_bandwidth"
+  },
+  "radiation_pattern": {
+    "dominant_oam_l": 1,
+    "oam_modes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "oam_powers": [
+      3.36333302822632e-20,
+      2.1553258133183203e-15,
+      1.8086074052319913e-21,
+      7.49832663435244e-22,
+      3.1114828197985963e-25,
+      3.3754696042855806e-31,
+      1.9268817609471741e-31,
+      3.201739126093776e-35,
+      3.3857639604827244e-37,
+      4.1016147504418054e-42,
+      1.312377504849098e-45,
+      1.1179310434196253e-46,
+      1.3757387735869065e-48
+    ],
+    "cipher_layer": "cone_b_spatial_polyhedron+dimensional_trajectory"
+  },
+  "null_checks": {
+    "peaks_random_uniform": {
+      "cipher_score": 1.5707963267948966,
+      "null_score": 0.97688799491451,
+      "cipher_beats_null": false,
+      "margin": -0.5939083318803866,
+      "notes": "N_random=2000 uniformly random u-arrangements of n=4 peaks. Lower residual = better; cipher is NOT better."
+    },
+    "symmetry_noncipher": {
+      "cipher_score": 1.941034936645371e-06,
+      "null_score": 1.5863142831091213e-07,
+      "cipher_beats_null": true,
+      "margin": 1.782403508334459e-06,
+      "notes": "Cipher m's for 3D_regime=(3, 5, 7) vs non-cipher m's=(4, 8, 9, 10). Higher fractional power = better."
+    },
+    "symmetry_random_vocab": {
+      "cipher_score": 1.941034936645371e-06,
+      "null_score": 0.16649860182155923,
+      "cipher_beats_null": false,
+      "margin": -0.1664966607866226,
+      "notes": "Cipher vocab=(3, 5, 7) fractional power vs random-integer vocab of same size (N_random=2000)."
+    },
+    "radiation_uniform_oam": {
+      "cipher_score": 8.391331124618259e-07,
+      "null_score": 0.08333333333333333,
+      "cipher_beats_null": false,
+      "margin": -0.08333249420022086,
+      "notes": "Fractional power at predicted \u2113=2 vs uniform distribution (1/12=0.083)."
+    }
+  }
+}

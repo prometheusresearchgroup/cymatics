@@ -1,0 +1,73 @@
+==============================================================================
+Cipher/v13/Cymatics_thummim — Index
+==============================================================================
+
+Last updated: 2026-05-30
+Path: /Time Ledger Theory/Cipher/v13/Cymatics_thummim/
+
+------------------------------------------------------------------------------
+What's here
+------------------------------------------------------------------------------
+
+Active cymatics three-engine work. Engines 1 (Chladni 2D plate) and 2 (Faraday
+torus) confirm the cipher's outer-surface reading; Engine 3 (BASILISK full 3D
+Navier-Stokes) is currently capturing the internal volume velocity field via
+the dual-regime sweep TLT-CYM-DUAL-VOL-001 (launched 2026-05-29).
+
+Items here moved from /Cipher/v13/analyses/ on 2026-05-30 to consolidate the
+three-engine workstream in one place.
+
+------------------------------------------------------------------------------
+Loose docs (most recent first)
+------------------------------------------------------------------------------
+
+  cipher_engine3_basilisk_pump_projected_structural_read_2026_05_29.md
+    Surface structural-layer re-read of the 4D-regime sweep + pump-projected v2
+    cipher observables. L1 ("modal series degenerate") RETRACTED — was a NaN
+    bug in the observable, fixed 2026-05-29. L2 (volume velocity discarded)
+    stands and is being closed by the dual-regime rebuild.
+
+  cipher_engine3_basilisk_oc_rocking_reprojection_2026_05_29.md
+    Per-frame Bessel-Fourier re-projection of eta_field(t); closes F3
+    (spurious O_C INDETERMINATE) independently of the NaN-fix in v2.
+
+  cipher_engine3_volume_pipeline_design_2026_05_29.md
+    Internal-dynamics analysis pipeline (read_volume / volume_derived_fields /
+    vortex_cores / vortex_tracking / cipher_overlay_volume). Validated against
+    the first 3 frames of the live BOX-2 dual_4d_A_s1.
+
+  cipher_engine3_basilisk_chirality_pilot_2026_05_26.md
+    Engine 3 chirality + 2D-layer extractor pilot. Chirality DIRECTION reading
+    later weakened — see structural_read 2026_05_29 §0 (drive-coupled, not a
+    substrate property); the 2D→3D emergence discriminator stands.
+
+  cipher_engine2_torus_pilot_2026_05_26.md
+    Engine 2 (Faraday torus) per-element pilot — HONEST_NEGATIVE per pre-reg;
+    confirms 0% chirality on the 2D substrate.
+
+  cipher_2D_outer_layer_chladni_match_2026_05_26.md
+    Engine 1 (Chladni 2D plate) cipher match — 5 mutual confirmations incl.
+    0% chirality.
+
+------------------------------------------------------------------------------
+Engine-1 / Engine-2 pilot subdirectories
+------------------------------------------------------------------------------
+
+  engine1_chladni_pilot_5elem/
+  engine1_chladni_pilot_5elem_chirality/
+  engine1_chladni_pilot_5elem_multimode/
+  engine1_chladni_pilot_5elem_square/
+  engine1_chladni_O_x_gallery_5elem/
+  engine1_chladni_O_x_groups_118/
+  engine2_faraday_torus_pilot_5elem/
+
+------------------------------------------------------------------------------
+Cross-references
+------------------------------------------------------------------------------
+
+  Active rebuild pre-reg:    /Time Ledger Theory/Applications/Cymatics/audit/test_basilisk_dual_regime_volume_capture_2026_05_29.md
+  Engine code (BASILISK):    /Time Ledger Theory/Applications/Cymatics/hetzner_driver/
+  Three-engine architecture: /Time Ledger Theory/Applications/Cymatics/audit/THREE_ENGINE_ARCHITECTURE_2026-05-26.md
+  Surface-only data (prior): /root/chirality_replication_15runs/ (15-run; N=5 effective)
+  Master INDEX:              /Time Ledger Theory/INDEX.txt
+  Canonical state:           /Time Ledger Theory/Cipher/v13/CANONICAL_STATE.txt

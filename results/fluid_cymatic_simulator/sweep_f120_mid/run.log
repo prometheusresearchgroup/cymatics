@@ -1,0 +1,16 @@
+Fluid cymatic simulator run
+Driving frequency: 120.0 Hz
+Driving amplitude (parametric, units of acceleration/k): 30000.0
+Domain: 5.0 cm × 5.0 cm
+Grid: 96×96
+Depth: 1.0 cm
+Viscosity: 1e-06 m²/s
+Time step: 0.10 ms  ·  Steps: 1500
+Total simulated time: 150 ms
+Frames saved: 50
+Circular domain: True
+Random seed: 42
+
+Per-frame peak counts: [299, 307, 348, 135, 103, 192, 78, 111, 95, 57, 60, 67, 66, 43, 39, 45, 47, 41, 51, 39, 29, 36, 43, 39, 57, 29, 20, 36, 34, 34, 27, 22, 25, 34, 31, 24, 24, 27, 27, 27, 23, 23, 21, 21, 28, 25, 22, 21, 20, 25]
+Mean peak count across frames: 61.54
+Max amplitude reached: 0.363966 m

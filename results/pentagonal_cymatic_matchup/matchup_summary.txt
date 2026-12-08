@@ -1,0 +1,25 @@
+Pentagonal/heptagonal cymatic matchup
+========================================================================
+
+Question: does cipher's (2ℓ+1)-fold ring match the Faraday Bessel
+mode's m=(2ℓ+1) azimuthal antinode pattern?
+
+ℓ=2, m_azimuthal=5
+  Cipher top ring (5 pts): [0.0, 72.0, 144.0, 216.0, 288.0]°
+  Faraday outer antinodes (10 pts): [0.3, 36.1, 71.8, 108.2, 143.9, 180.3, 216.1, 251.8, 288.2, 323.9]°
+
+ℓ=3, m_azimuthal=7
+  Cipher top ring (7 pts): [0.0, 51.4, 102.9, 154.3, 205.7, 257.1, 308.6]°
+  Faraday outer antinodes (14 pts): [0.3, 25.6, 51.3, 77.1, 102.9, 128.7, 154.4, 180.3, 205.6, 231.3, 257.1, 282.9, 308.7, 334.4]°
+
+Interpretation:
+  If cipher top-ring angles align with Faraday outer-antinode angles
+  (within ~5°), then cipher's pentagonal/heptagonal substrate
+  symmetry shows up in cymatic standing waves — empirical traction
+  for substrate-honest reading.
+  
+  Note: cipher places its top ring at azimuth 2πk/N + 0, Faraday
+  J_m·cos(mθ) has antinodes at θ = 2πk/m (also evenly spaced).
+  So they should MATCH BY CONSTRUCTION when n_cipher = m_azimuthal.
+  The test is then a sanity check that the cipher's substrate
+  symmetry IS the natural cymatic m-fold symmetry.

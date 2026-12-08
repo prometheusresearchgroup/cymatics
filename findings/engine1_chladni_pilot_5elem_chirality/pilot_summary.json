@@ -1,0 +1,191 @@
+{
+  "pilot": "engine1_chladni_chirality",
+  "date_run": "2026-05-26 21:33:11 UTC",
+  "framing": "cipher L(s)/R(s)/O(x) spiral decomposition per internal_spiral_geometry.txt",
+  "config": {
+    "n_sides": 24,
+    "n_radial": 32,
+    "boundary_resolution": 16,
+    "n_modes_solved": 80,
+    "eigenvalue_degeneracy_tol": 0.001
+  },
+  "elements": [
+    {
+      "n_cipher_modes": 2,
+      "n_chiral_pairs_found": 0,
+      "n_missing": 0,
+      "missing": [],
+      "chirality_asymmetry_max": 0.0,
+      "chirality_asymmetry_rms": 0.0,
+      "Z": 1,
+      "symbol": "H",
+      "cipher_modes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "png": "/root/rhetroiluso/Time Ledger Theory/Cipher/v13/analyses/elements/001_H/engine1_chladni_chirality/chirality_001_H.png"
+    },
+    {
+      "n_cipher_modes": 4,
+      "n_chiral_pairs_found": 2,
+      "n_missing": 0,
+      "missing": [],
+      "chirality_asymmetry_max": 0.0,
+      "chirality_asymmetry_rms": 0.0,
+      "Z": 6,
+      "symbol": "C",
+      "cipher_modes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "png": "/root/rhetroiluso/Time Ledger Theory/Cipher/v13/analyses/elements/006_C/engine1_chladni_chirality/chirality_006_C.png"
+    },
+    {
+      "n_cipher_modes": 6,
+      "n_chiral_pairs_found": 3,
+      "n_missing": 0,
+      "missing": [],
+      "chirality_asymmetry_max": 0.0,
+      "chirality_asymmetry_rms": 0.0,
+      "Z": 26,
+      "symbol": "Fe",
+      "cipher_modes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "png": "/root/rhetroiluso/Time Ledger Theory/Cipher/v13/analyses/elements/026_Fe/engine1_chladni_chirality/chirality_026_Fe.png"
+    },
+    {
+      "n_cipher_modes": 8,
+      "n_chiral_pairs_found": 5,
+      "n_missing": 0,
+      "missing": [],
+      "chirality_asymmetry_max": 0.0,
+      "chirality_asymmetry_rms": 0.0,
+      "Z": 79,
+      "symbol": "Au",
+      "cipher_modes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "png": "/root/rhetroiluso/Time Ledger Theory/Cipher/v13/analyses/elements/079_Au/engine1_chladni_chirality/chirality_079_Au.png"
+    },
+    {
+      "n_cipher_modes": 8,
+      "n_chiral_pairs_found": 5,
+      "n_missing": 0,
+      "missing": [],
+      "chirality_asymmetry_max": 0.0,
+      "chirality_asymmetry_rms": 0.0,
+      "Z": 92,
+      "symbol": "U",
+      "cipher_modes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "png": "/root/rhetroiluso/Time Ledger Theory/Cipher/v13/analyses/elements/092_U/engine1_chladni_chirality/chirality_092_U.png"
+    }
+  ]
+}

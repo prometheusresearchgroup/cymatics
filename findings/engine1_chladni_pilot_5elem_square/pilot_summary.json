@@ -1,0 +1,830 @@
+{
+  "pilot_id": "ENG1-PE-PILOT-5",
+  "date_run": "2026-05-26 20:34:40 UTC",
+  "pre_reg": "tests/test_engine1_chladni_per_element_5elem_2026-05-26.md",
+  "engine": "Engine 1 (Chladni 2D plate) \u2014 chladni_ngon_fem.py",
+  "config": {
+    "n_sides": 4,
+    "n_radial": 32,
+    "formulation": "plate_clamped",
+    "element_order": "P1",
+    "n_modes_solved": 80,
+    "seed": 42,
+    "boundary_resolution": 16
+  },
+  "elements": [
+    {
+      "Z": 1,
+      "symbol": "H",
+      "n_cipher_modes": 2,
+      "n_modes_ok": 2,
+      "n_modes_missing": 0,
+      "mean_ngon_residual_rad": 1.3604929821164902e-05,
+      "mean_ngon_residual_deg": 0.0007795050593244228,
+      "verdicts": {
+        "P1_all_modes_found": true,
+        "P2_residual_pass": true,
+        "P2_residual_partial": true,
+        "P3_null_battery_frac_beating": 0.0,
+        "P3_null_battery_pass": false
+      },
+      "per_mode": [
+        {
+          "m_u": 1,
+          "m_v": 0,
+          "status": "OK",
+          "plate_eigenmode_idx": 1,
+          "plate_m_dominant": 1,
+          "plate_n_radial_rank": 1,
+          "eigenvalue": 618.2401305936734,
+          "f_dimless": 3.9572977461566015,
+          "fraction_dominant": 0.9528683287286484,
+          "n_peaks_found": 1,
+          "peak_angles_deg": [
+            89.73748415516972
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.0012093121669606004,
+            "nminus1_null_median_deg": 0.0012093121669606004,
+            "nplus1_null_median_deg": 0.0012093121669606004,
+            "fibonacci_null_median_deg": 0.0012093121669606004,
+            "random_null_median_deg": 0.0010852483859116323
+          },
+          "cipher_ngon_residual_rad": 2.1106478997889866e-05,
+          "beats_all_nulls": false,
+          "png_path": "engine1_chladni_pilot_square/mode_m1_n0_nodal.png"
+        },
+        {
+          "m_u": 1,
+          "m_v": 2,
+          "status": "OK",
+          "plate_eigenmode_idx": 11,
+          "plate_m_dominant": 1,
+          "plate_n_radial_rank": 2,
+          "eigenvalue": 7292.450648372202,
+          "f_dimless": 13.591171135579202,
+          "fraction_dominant": 0.08678982359599972,
+          "n_peaks_found": 1,
+          "peak_angles_deg": [
+            255.33200798940896
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.00034969795168824497,
+            "nminus1_null_median_deg": 0.00034969795168824497,
+            "nplus1_null_median_deg": 0.0003496979516373561,
+            "fibonacci_null_median_deg": 0.00034969795168824497,
+            "random_null_median_deg": 0.0012917148222231342
+          },
+          "cipher_ngon_residual_rad": 6.1033806444399374e-06,
+          "beats_all_nulls": false,
+          "png_path": "engine1_chladni_pilot_square/mode_m1_n2_nodal.png"
+        }
+      ]
+    },
+    {
+      "Z": 6,
+      "symbol": "C",
+      "n_cipher_modes": 4,
+      "n_modes_ok": 4,
+      "n_modes_missing": 0,
+      "mean_ngon_residual_rad": 2.3898929244259293e-05,
+      "mean_ngon_residual_deg": 0.0013693077805778356,
+      "verdicts": {
+        "P1_all_modes_found": true,
+        "P2_residual_pass": true,
+        "P2_residual_partial": true,
+        "P3_null_battery_frac_beating": 0.5,
+        "P3_null_battery_pass": false
+      },
+      "per_mode": [
+        {
+          "m_u": 1,
+          "m_v": 0,
+          "status": "OK",
+          "plate_eigenmode_idx": 1,
+          "plate_m_dominant": 1,
+          "plate_n_radial_rank": 1,
+          "eigenvalue": 618.2401305936734,
+          "f_dimless": 3.9572977461566015,
+          "fraction_dominant": 0.9528683287286484,
+          "n_peaks_found": 1,
+          "peak_angles_deg": [
+            89.73748415516972
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.0012093121669606004,
+            "nminus1_null_median_deg": 0.0012093121669606004,
+            "nplus1_null_median_deg": 0.0012093121669606004,
+            "fibonacci_null_median_deg": 0.0012093121669606004,
+            "random_null_median_deg": 0.0010058863888965026
+          },
+          "cipher_ngon_residual_rad": 2.1106478997889866e-05,
+          "beats_all_nulls": false,
+          "png_path": "engine1_chladni_pilot_square/mode_m1_n0_nodal.png"
+        },
+        {
+          "m_u": 1,
+          "m_v": 2,
+          "status": "OK",
+          "plate_eigenmode_idx": 11,
+          "plate_m_dominant": 1,
+          "plate_n_radial_rank": 2,
+          "eigenvalue": 7292.450648372202,
+          "f_dimless": 13.591171135579202,
+          "fraction_dominant": 0.08678982359599972,
+          "n_peaks_found": 1,
+          "peak_angles_deg": [
+            255.33200798940896
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.00034969795168824497,
+            "nminus1_null_median_deg": 0.00034969795168824497,
+            "nplus1_null_median_deg": 0.0003496979516373561,
+            "fibonacci_null_median_deg": 0.00034969795168824497,
+            "random_null_median_deg": 0.0011970811963868463
+          },
+          "cipher_ngon_residual_rad": 6.1033806444399374e-06,
+          "beats_all_nulls": false,
+          "png_path": "engine1_chladni_pilot_square/mode_m1_n2_nodal.png"
+        },
+        {
+          "m_u": 3,
+          "m_v": 0,
+          "status": "OK",
+          "plate_eigenmode_idx": 6,
+          "plate_m_dominant": 3,
+          "plate_n_radial_rank": 1,
+          "eigenvalue": 4215.520092340314,
+          "f_dimless": 10.333458828291445,
+          "fraction_dominant": 0.6644765101791352,
+          "n_peaks_found": 3,
+          "peak_angles_deg": [
+            30.029227447794575,
+            150.02922744779457,
+            270.0292274477946
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.001589256839813772,
+            "nminus1_null_median_deg": 59.99841074316017,
+            "nplus1_null_median_deg": 29.998410743160203,
+            "fibonacci_null_median_deg": 17.50706710565923,
+            "random_null_median_deg": 52.12301191873369
+          },
+          "cipher_ngon_residual_rad": 2.7737764514590427e-05,
+          "beats_all_nulls": true,
+          "png_path": "engine1_chladni_pilot_square/mode_m3_n0_nodal.png"
+        },
+        {
+          "m_u": 3,
+          "m_v": 2,
+          "status": "OK",
+          "plate_eigenmode_idx": 21,
+          "plate_m_dominant": 3,
+          "plate_n_radial_rank": 2,
+          "eigenvalue": 20801.6071636343,
+          "f_dimless": 22.95453909078965,
+          "fraction_dominant": 0.5719401842254898,
+          "n_peaks_found": 3,
+          "peak_angles_deg": [
+            32.89428876315882,
+            152.8942887631588,
+            272.8942887631588
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.002328964163848725,
+            "nminus1_null_median_deg": 59.99767103583616,
+            "nplus1_null_median_deg": 29.997671035836195,
+            "fibonacci_null_median_deg": 17.507721287092437,
+            "random_null_median_deg": 53.56344878914244
+          },
+          "cipher_ngon_residual_rad": 4.064809282011694e-05,
+          "beats_all_nulls": true,
+          "png_path": "engine1_chladni_pilot_square/mode_m3_n2_nodal.png"
+        }
+      ]
+    },
+    {
+      "Z": 26,
+      "symbol": "Fe",
+      "n_cipher_modes": 6,
+      "n_modes_ok": 6,
+      "n_modes_missing": 0,
+      "mean_ngon_residual_rad": 2.522914420903059e-05,
+      "mean_ngon_residual_deg": 0.0014455234839043745,
+      "verdicts": {
+        "P1_all_modes_found": true,
+        "P2_residual_pass": true,
+        "P2_residual_partial": true,
+        "P3_null_battery_frac_beating": 0.6666666666666666,
+        "P3_null_battery_pass": false
+      },
+      "per_mode": [
+        {
+          "m_u": 1,
+          "m_v": 0,
+          "status": "OK",
+          "plate_eigenmode_idx": 1,
+          "plate_m_dominant": 1,
+          "plate_n_radial_rank": 1,
+          "eigenvalue": 618.2401305936734,
+          "f_dimless": 3.9572977461566015,
+          "fraction_dominant": 0.9528683287286484,
+          "n_peaks_found": 1,
+          "peak_angles_deg": [
+            89.73748415516972
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.0012093121669606004,
+            "nminus1_null_median_deg": 0.0012093121669606004,
+            "nplus1_null_median_deg": 0.0012093121669606004,
+            "fibonacci_null_median_deg": 0.0012093121669606004,
+            "random_null_median_deg": 0.001264981654154451
+          },
+          "cipher_ngon_residual_rad": 2.1106478997889866e-05,
+          "beats_all_nulls": false,
+          "png_path": "engine1_chladni_pilot_square/mode_m1_n0_nodal.png"
+        },
+        {
+          "m_u": 1,
+          "m_v": 2,
+          "status": "OK",
+          "plate_eigenmode_idx": 11,
+          "plate_m_dominant": 1,
+          "plate_n_radial_rank": 2,
+          "eigenvalue": 7292.450648372202,
+          "f_dimless": 13.591171135579202,
+          "fraction_dominant": 0.08678982359599972,
+          "n_peaks_found": 1,
+          "peak_angles_deg": [
+            255.33200798940896
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.00034969795168824497,
+            "nminus1_null_median_deg": 0.00034969795168824497,
+            "nplus1_null_median_deg": 0.0003496979516373561,
+            "fibonacci_null_median_deg": 0.00034969795168824497,
+            "random_null_median_deg": 0.001332449216158901
+          },
+          "cipher_ngon_residual_rad": 6.1033806444399374e-06,
+          "beats_all_nulls": false,
+          "png_path": "engine1_chladni_pilot_square/mode_m1_n2_nodal.png"
+        },
+        {
+          "m_u": 3,
+          "m_v": 0,
+          "status": "OK",
+          "plate_eigenmode_idx": 6,
+          "plate_m_dominant": 3,
+          "plate_n_radial_rank": 1,
+          "eigenvalue": 4215.520092340314,
+          "f_dimless": 10.333458828291445,
+          "fraction_dominant": 0.6644765101791352,
+          "n_peaks_found": 3,
+          "peak_angles_deg": [
+            30.029227447794575,
+            150.02922744779457,
+            270.0292274477946
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.001589256839813772,
+            "nminus1_null_median_deg": 59.99841074316017,
+            "nplus1_null_median_deg": 29.998410743160203,
+            "fibonacci_null_median_deg": 17.50706710565923,
+            "random_null_median_deg": 48.4999593524479
+          },
+          "cipher_ngon_residual_rad": 2.7737764514590427e-05,
+          "beats_all_nulls": true,
+          "png_path": "engine1_chladni_pilot_square/mode_m3_n0_nodal.png"
+        },
+        {
+          "m_u": 3,
+          "m_v": 2,
+          "status": "OK",
+          "plate_eigenmode_idx": 21,
+          "plate_m_dominant": 3,
+          "plate_n_radial_rank": 2,
+          "eigenvalue": 20801.6071636343,
+          "f_dimless": 22.95453909078965,
+          "fraction_dominant": 0.5719401842254898,
+          "n_peaks_found": 3,
+          "peak_angles_deg": [
+            32.89428876315882,
+            152.8942887631588,
+            272.8942887631588
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.002328964163848725,
+            "nminus1_null_median_deg": 59.99767103583616,
+            "nplus1_null_median_deg": 29.997671035836195,
+            "fibonacci_null_median_deg": 17.507721287092437,
+            "random_null_median_deg": 46.14145484662688
+          },
+          "cipher_ngon_residual_rad": 4.064809282011694e-05,
+          "beats_all_nulls": true,
+          "png_path": "engine1_chladni_pilot_square/mode_m3_n2_nodal.png"
+        },
+        {
+          "m_u": 5,
+          "m_v": 0,
+          "status": "OK",
+          "plate_eigenmode_idx": 43,
+          "plate_m_dominant": 5,
+          "plate_n_radial_rank": 1,
+          "eigenvalue": 68301.3412732648,
+          "f_dimless": 41.5943888708755,
+          "fraction_dominant": 0.5756972595939811,
+          "n_peaks_found": 5,
+          "peak_angles_deg": [
+            70.18660697500789,
+            142.1866069750079,
+            214.1866069750079,
+            286.18660697500786,
+            358.1866069750079
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.0018352360473886157,
+            "nminus1_null_median_deg": 18.001835236047388,
+            "nplus1_null_median_deg": 12.00183523604743,
+            "fibonacci_null_median_deg": 6.493618462818169,
+            "random_null_median_deg": 20.641828131629605
+          },
+          "cipher_ngon_residual_rad": 3.2030911578218024e-05,
+          "beats_all_nulls": true,
+          "png_path": "engine1_chladni_pilot_square/mode_m5_n0_nodal.png"
+        },
+        {
+          "m_u": 5,
+          "m_v": 2,
+          "status": "OK",
+          "plate_eigenmode_idx": 69,
+          "plate_m_dominant": 5,
+          "plate_n_radial_rank": 2,
+          "eigenvalue": 206138.79068126605,
+          "f_dimless": 72.26033882155893,
+          "fraction_dominant": 0.36982395451803907,
+          "n_peaks_found": 5,
+          "peak_angles_deg": [
+            0.46597600968339103,
+            72.46597600968339,
+            144.46597600968337,
+            216.46597600968337,
+            288.4659760096834
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.001360673733726288,
+            "nminus1_null_median_deg": 18.0013606737337,
+            "nplus1_null_median_deg": 12.001360673733693,
+            "fibonacci_null_median_deg": 6.493143900504532,
+            "random_null_median_deg": 20.47714915327408
+          },
+          "cipher_ngon_residual_rad": 2.3748236698928338e-05,
+          "beats_all_nulls": true,
+          "png_path": "engine1_chladni_pilot_square/mode_m5_n2_nodal.png"
+        }
+      ]
+    },
+    {
+      "Z": 79,
+      "symbol": "Au",
+      "n_cipher_modes": 8,
+      "n_modes_ok": 7,
+      "n_modes_missing": 1,
+      "mean_ngon_residual_rad": 2.4289399571156673e-05,
+      "mean_ngon_residual_deg": 0.001391680082334149,
+      "verdicts": {
+        "P1_all_modes_found": false,
+        "P2_residual_pass": true,
+        "P2_residual_partial": true,
+        "P3_null_battery_frac_beating": 0.7142857142857143,
+        "P3_null_battery_pass": false
+      },
+      "per_mode": [
+        {
+          "m_u": 1,
+          "m_v": 0,
+          "status": "OK",
+          "plate_eigenmode_idx": 1,
+          "plate_m_dominant": 1,
+          "plate_n_radial_rank": 1,
+          "eigenvalue": 618.2401305936734,
+          "f_dimless": 3.9572977461566015,
+          "fraction_dominant": 0.9528683287286484,
+          "n_peaks_found": 1,
+          "peak_angles_deg": [
+            89.73748415516972
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.0012093121669606004,
+            "nminus1_null_median_deg": 0.0012093121669606004,
+            "nplus1_null_median_deg": 0.0012093121669606004,
+            "fibonacci_null_median_deg": 0.0012093121669606004,
+            "random_null_median_deg": 0.0013507389467143239
+          },
+          "cipher_ngon_residual_rad": 2.1106478997889866e-05,
+          "beats_all_nulls": false,
+          "png_path": "engine1_chladni_pilot_square/mode_m1_n0_nodal.png"
+        },
+        {
+          "m_u": 1,
+          "m_v": 2,
+          "status": "OK",
+          "plate_eigenmode_idx": 11,
+          "plate_m_dominant": 1,
+          "plate_n_radial_rank": 2,
+          "eigenvalue": 7292.450648372202,
+          "f_dimless": 13.591171135579202,
+          "fraction_dominant": 0.08678982359599972,
+          "n_peaks_found": 1,
+          "peak_angles_deg": [
+            255.33200798940896
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.00034969795168824497,
+            "nminus1_null_median_deg": 0.00034969795168824497,
+            "nplus1_null_median_deg": 0.0003496979516373561,
+            "fibonacci_null_median_deg": 0.00034969795168824497,
+            "random_null_median_deg": 0.001115745747475108
+          },
+          "cipher_ngon_residual_rad": 6.1033806444399374e-06,
+          "beats_all_nulls": false,
+          "png_path": "engine1_chladni_pilot_square/mode_m1_n2_nodal.png"
+        },
+        {
+          "m_u": 3,
+          "m_v": 0,
+          "status": "OK",
+          "plate_eigenmode_idx": 6,
+          "plate_m_dominant": 3,
+          "plate_n_radial_rank": 1,
+          "eigenvalue": 4215.520092340314,
+          "f_dimless": 10.333458828291445,
+          "fraction_dominant": 0.6644765101791352,
+          "n_peaks_found": 3,
+          "peak_angles_deg": [
+            30.029227447794575,
+            150.02922744779457,
+            270.0292274477946
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.001589256839813772,
+            "nminus1_null_median_deg": 59.99841074316017,
+            "nplus1_null_median_deg": 29.998410743160203,
+            "fibonacci_null_median_deg": 17.50706710565923,
+            "random_null_median_deg": 49.37387385047162
+          },
+          "cipher_ngon_residual_rad": 2.7737764514590427e-05,
+          "beats_all_nulls": true,
+          "png_path": "engine1_chladni_pilot_square/mode_m3_n0_nodal.png"
+        },
+        {
+          "m_u": 3,
+          "m_v": 2,
+          "status": "OK",
+          "plate_eigenmode_idx": 21,
+          "plate_m_dominant": 3,
+          "plate_n_radial_rank": 2,
+          "eigenvalue": 20801.6071636343,
+          "f_dimless": 22.95453909078965,
+          "fraction_dominant": 0.5719401842254898,
+          "n_peaks_found": 3,
+          "peak_angles_deg": [
+            32.89428876315882,
+            152.8942887631588,
+            272.8942887631588
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.002328964163848725,
+            "nminus1_null_median_deg": 59.99767103583616,
+            "nplus1_null_median_deg": 29.997671035836195,
+            "fibonacci_null_median_deg": 17.507721287092437,
+            "random_null_median_deg": 48.441846611888806
+          },
+          "cipher_ngon_residual_rad": 4.064809282011694e-05,
+          "beats_all_nulls": true,
+          "png_path": "engine1_chladni_pilot_square/mode_m3_n2_nodal.png"
+        },
+        {
+          "m_u": 5,
+          "m_v": 0,
+          "status": "OK",
+          "plate_eigenmode_idx": 43,
+          "plate_m_dominant": 5,
+          "plate_n_radial_rank": 1,
+          "eigenvalue": 68301.3412732648,
+          "f_dimless": 41.5943888708755,
+          "fraction_dominant": 0.5756972595939811,
+          "n_peaks_found": 5,
+          "peak_angles_deg": [
+            70.18660697500789,
+            142.1866069750079,
+            214.1866069750079,
+            286.18660697500786,
+            358.1866069750079
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.0018352360473886157,
+            "nminus1_null_median_deg": 18.001835236047388,
+            "nplus1_null_median_deg": 12.00183523604743,
+            "fibonacci_null_median_deg": 6.493618462818169,
+            "random_null_median_deg": 20.41636229622877
+          },
+          "cipher_ngon_residual_rad": 3.2030911578218024e-05,
+          "beats_all_nulls": true,
+          "png_path": "engine1_chladni_pilot_square/mode_m5_n0_nodal.png"
+        },
+        {
+          "m_u": 5,
+          "m_v": 2,
+          "status": "OK",
+          "plate_eigenmode_idx": 69,
+          "plate_m_dominant": 5,
+          "plate_n_radial_rank": 2,
+          "eigenvalue": 206138.79068126605,
+          "f_dimless": 72.26033882155893,
+          "fraction_dominant": 0.36982395451803907,
+          "n_peaks_found": 5,
+          "peak_angles_deg": [
+            0.46597600968339103,
+            72.46597600968339,
+            144.46597600968337,
+            216.46597600968337,
+            288.4659760096834
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.001360673733726288,
+            "nminus1_null_median_deg": 18.0013606737337,
+            "nplus1_null_median_deg": 12.001360673733693,
+            "fibonacci_null_median_deg": 6.493143900504532,
+            "random_null_median_deg": 17.98768969493211
+          },
+          "cipher_ngon_residual_rad": 2.3748236698928338e-05,
+          "beats_all_nulls": true,
+          "png_path": "engine1_chladni_pilot_square/mode_m5_n2_nodal.png"
+        },
+        {
+          "m_u": 7,
+          "m_v": 0,
+          "status": "OK",
+          "plate_eigenmode_idx": 52,
+          "plate_m_dominant": 7,
+          "plate_n_radial_rank": 1,
+          "eigenvalue": 120023.84316217575,
+          "f_dimless": 55.138366530243616,
+          "fraction_dominant": 0.5631275811516836,
+          "n_peaks_found": 7,
+          "peak_angles_deg": [
+            14.850673788373575,
+            66.279245216945,
+            117.70781664551644,
+            169.13638807408788,
+            220.5649595026593,
+            271.9935309312307,
+            323.4221023598021
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.0010686196729127982,
+            "nminus1_null_median_deg": 17.141788523184196,
+            "nplus1_null_median_deg": 12.856074237469919,
+            "fibonacci_null_median_deg": 16.777185377322244,
+            "random_null_median_deg": 16.66259086396283
+          },
+          "cipher_ngon_residual_rad": 1.865093174391319e-05,
+          "beats_all_nulls": true,
+          "png_path": "engine1_chladni_pilot_square/mode_m7_n0_nodal.png"
+        },
+        {
+          "m_u": 7,
+          "m_v": 2,
+          "status": "MISSING_MODE"
+        }
+      ]
+    },
+    {
+      "Z": 92,
+      "symbol": "U",
+      "n_cipher_modes": 8,
+      "n_modes_ok": 7,
+      "n_modes_missing": 1,
+      "mean_ngon_residual_rad": 2.4289399571156673e-05,
+      "mean_ngon_residual_deg": 0.001391680082334149,
+      "verdicts": {
+        "P1_all_modes_found": false,
+        "P2_residual_pass": true,
+        "P2_residual_partial": true,
+        "P3_null_battery_frac_beating": 0.7142857142857143,
+        "P3_null_battery_pass": false
+      },
+      "per_mode": [
+        {
+          "m_u": 1,
+          "m_v": 0,
+          "status": "OK",
+          "plate_eigenmode_idx": 1,
+          "plate_m_dominant": 1,
+          "plate_n_radial_rank": 1,
+          "eigenvalue": 618.2401305936734,
+          "f_dimless": 3.9572977461566015,
+          "fraction_dominant": 0.9528683287286484,
+          "n_peaks_found": 1,
+          "peak_angles_deg": [
+            89.73748415516972
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.0012093121669606004,
+            "nminus1_null_median_deg": 0.0012093121669606004,
+            "nplus1_null_median_deg": 0.0012093121669606004,
+            "fibonacci_null_median_deg": 0.0012093121669606004,
+            "random_null_median_deg": 0.001135801197369949
+          },
+          "cipher_ngon_residual_rad": 2.1106478997889866e-05,
+          "beats_all_nulls": false,
+          "png_path": "engine1_chladni_pilot_square/mode_m1_n0_nodal.png"
+        },
+        {
+          "m_u": 1,
+          "m_v": 2,
+          "status": "OK",
+          "plate_eigenmode_idx": 11,
+          "plate_m_dominant": 1,
+          "plate_n_radial_rank": 2,
+          "eigenvalue": 7292.450648372202,
+          "f_dimless": 13.591171135579202,
+          "fraction_dominant": 0.08678982359599972,
+          "n_peaks_found": 1,
+          "peak_angles_deg": [
+            255.33200798940896
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.00034969795168824497,
+            "nminus1_null_median_deg": 0.00034969795168824497,
+            "nplus1_null_median_deg": 0.0003496979516373561,
+            "fibonacci_null_median_deg": 0.00034969795168824497,
+            "random_null_median_deg": 0.0011846895331069876
+          },
+          "cipher_ngon_residual_rad": 6.1033806444399374e-06,
+          "beats_all_nulls": false,
+          "png_path": "engine1_chladni_pilot_square/mode_m1_n2_nodal.png"
+        },
+        {
+          "m_u": 3,
+          "m_v": 0,
+          "status": "OK",
+          "plate_eigenmode_idx": 6,
+          "plate_m_dominant": 3,
+          "plate_n_radial_rank": 1,
+          "eigenvalue": 4215.520092340314,
+          "f_dimless": 10.333458828291445,
+          "fraction_dominant": 0.6644765101791352,
+          "n_peaks_found": 3,
+          "peak_angles_deg": [
+            30.029227447794575,
+            150.02922744779457,
+            270.0292274477946
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.001589256839813772,
+            "nminus1_null_median_deg": 59.99841074316017,
+            "nplus1_null_median_deg": 29.998410743160203,
+            "fibonacci_null_median_deg": 17.50706710565923,
+            "random_null_median_deg": 54.74343055565447
+          },
+          "cipher_ngon_residual_rad": 2.7737764514590427e-05,
+          "beats_all_nulls": true,
+          "png_path": "engine1_chladni_pilot_square/mode_m3_n0_nodal.png"
+        },
+        {
+          "m_u": 3,
+          "m_v": 2,
+          "status": "OK",
+          "plate_eigenmode_idx": 21,
+          "plate_m_dominant": 3,
+          "plate_n_radial_rank": 2,
+          "eigenvalue": 20801.6071636343,
+          "f_dimless": 22.95453909078965,
+          "fraction_dominant": 0.5719401842254898,
+          "n_peaks_found": 3,
+          "peak_angles_deg": [
+            32.89428876315882,
+            152.8942887631588,
+            272.8942887631588
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.002328964163848725,
+            "nminus1_null_median_deg": 59.99767103583616,
+            "nplus1_null_median_deg": 29.997671035836195,
+            "fibonacci_null_median_deg": 17.507721287092437,
+            "random_null_median_deg": 43.2914203794069
+          },
+          "cipher_ngon_residual_rad": 4.064809282011694e-05,
+          "beats_all_nulls": true,
+          "png_path": "engine1_chladni_pilot_square/mode_m3_n2_nodal.png"
+        },
+        {
+          "m_u": 5,
+          "m_v": 0,
+          "status": "OK",
+          "plate_eigenmode_idx": 43,
+          "plate_m_dominant": 5,
+          "plate_n_radial_rank": 1,
+          "eigenvalue": 68301.3412732648,
+          "f_dimless": 41.5943888708755,
+          "fraction_dominant": 0.5756972595939811,
+          "n_peaks_found": 5,
+          "peak_angles_deg": [
+            70.18660697500789,
+            142.1866069750079,
+            214.1866069750079,
+            286.18660697500786,
+            358.1866069750079
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.0018352360473886157,
+            "nminus1_null_median_deg": 18.001835236047388,
+            "nplus1_null_median_deg": 12.00183523604743,
+            "fibonacci_null_median_deg": 6.493618462818169,
+            "random_null_median_deg": 19.63555237078009
+          },
+          "cipher_ngon_residual_rad": 3.2030911578218024e-05,
+          "beats_all_nulls": true,
+          "png_path": "engine1_chladni_pilot_square/mode_m5_n0_nodal.png"
+        },
+        {
+          "m_u": 5,
+          "m_v": 2,
+          "status": "OK",
+          "plate_eigenmode_idx": 69,
+          "plate_m_dominant": 5,
+          "plate_n_radial_rank": 2,
+          "eigenvalue": 206138.79068126605,
+          "f_dimless": 72.26033882155893,
+          "fraction_dominant": 0.36982395451803907,
+          "n_peaks_found": 5,
+          "peak_angles_deg": [
+            0.46597600968339103,
+            72.46597600968339,
+            144.46597600968337,
+            216.46597600968337,
+            288.4659760096834
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.001360673733726288,
+            "nminus1_null_median_deg": 18.0013606737337,
+            "nplus1_null_median_deg": 12.001360673733693,
+            "fibonacci_null_median_deg": 6.493143900504532,
+            "random_null_median_deg": 21.831044009334754
+          },
+          "cipher_ngon_residual_rad": 2.3748236698928338e-05,
+          "beats_all_nulls": true,
+          "png_path": "engine1_chladni_pilot_square/mode_m5_n2_nodal.png"
+        },
+        {
+          "m_u": 7,
+          "m_v": 0,
+          "status": "OK",
+          "plate_eigenmode_idx": 52,
+          "plate_m_dominant": 7,
+          "plate_n_radial_rank": 1,
+          "eigenvalue": 120023.84316217575,
+          "f_dimless": 55.138366530243616,
+          "fraction_dominant": 0.5631275811516836,
+          "n_peaks_found": 7,
+          "peak_angles_deg": [
+            14.850673788373575,
+            66.279245216945,
+            117.70781664551644,
+            169.13638807408788,
+            220.5649595026593,
+            271.9935309312307,
+            323.4221023598021
+          ],
+          "null_battery": {
+            "cipher_ngon_median_deg": 0.0010686196729127982,
+            "nminus1_null_median_deg": 17.141788523184196,
+            "nplus1_null_median_deg": 12.856074237469919,
+            "fibonacci_null_median_deg": 16.777185377322244,
+            "random_null_median_deg": 17.524722180945556
+          },
+          "cipher_ngon_residual_rad": 1.865093174391319e-05,
+          "beats_all_nulls": true,
+          "png_path": "engine1_chladni_pilot_square/mode_m7_n0_nodal.png"
+        },
+        {
+          "m_u": 7,
+          "m_v": 2,
+          "status": "MISSING_MODE"
+        }
+      ]
+    }
+  ],
+  "cluster_verdict": {
+    "n_elements": 5,
+    "P1_pass_count": 3,
+    "P1_cluster_pass": false,
+    "P2_pass_count": 5,
+    "P2_cluster_pass": true,
+    "P3_pass_count": 0,
+    "P3_cluster_pass": false,
+    "n_pass_categories": 1,
+    "overall_verdict": "HONEST_NEGATIVE"
+  }
+}

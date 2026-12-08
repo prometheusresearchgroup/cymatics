@@ -1,0 +1,29 @@
+Cymatic Faraday K-nacci-tuned drive test
+================================================================================
+
+Virtual precursor to hardware test 1 (per project_pending_hardware_tests_2026-05-20).
+Tests whether Faraday subharmonic at K-nacci-tuned drive frequencies selects
+cipher's predicted (m=2ℓ+1, n) eigenmodes with cipher's predicted antinode positions.
+
+Cell radius: 4.0 cm (water, depth 2.5 cm)
+Gravity-capillary dispersion: ω² = (g·k + σ·k³/ρ)·tanh(k·h)
+
+Mode selection table:
+                            mode   drive Hz    max cipher→antinode
+----------------------------------------------------------------------
+              p-shell (m=3, n=1)      13.72                 0.00°
+              p-shell (m=3, n=2)      18.70                 0.00°
+   d-shell (m=5, n=1) PENTAGONAL      17.20                 2.50°
+   d-shell (m=5, n=2) PENTAGONAL      22.87                 4.00°
+   f-shell (m=7, n=1) HEPTAGONAL      20.80                 4.14°
+   f-shell (m=7, n=2) HEPTAGONAL      27.27                 2.57°
+
+Interpretation:
+  * max cipher→antinode < 1°: cipher's vertex positions ARE the predicted antinodes
+    of the Faraday subharmonic eigenmode at that drive frequency
+  * max cipher→antinode > 5°: cipher and Faraday eigenmodes diverge
+
+Note: drive frequencies above are *predicted* — they are the frequencies that
+naturally select cipher's predicted modes in a 4-cm cell.  In hardware, sweep
+the drive freq across the predicted values; cipher predicts pattern transitions
+between (m, n) modes at the predicted frequencies.

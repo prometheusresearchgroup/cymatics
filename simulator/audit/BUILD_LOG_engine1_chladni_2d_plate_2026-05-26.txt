@@ -1,0 +1,87 @@
+# Engine 1 — Chladni 2D Plate — Build Log
+
+**Engine role:** Substrate 1 of 3 in the GWC cymatics architecture. Vibrating-plate FEM that solves the biharmonic eigenvalue problem for an arbitrary regular n-gon Chladni plate and reports nodal-line patterns + cipher-comparison observables.
+
+**Date this log written:** 2026-05-26
+**Engine first promoted to scientific-instrument grade:** 2026-05-23 (per the script docstring)
+**Engine origin:** F-CYM-1b heptagon solver (`external_research/test_f_cym_1b_sim_workdir/heptagon_chladni_fem.py`), VALIDATED 3/3 with construction-equality null. Generalized to arbitrary n-gon 2026-05-22, upgraded to instrument-grade 2026-05-23.
+
+## What was built
+
+**Primary engine file:** `scripts/chladni_ngon_fem.py` (58 KB)
+**Companion files:**
+- `scripts/chladni_hct.py` (41 KB) — Reduced Hsieh-Clough-Tocher (HCT) C1 triangle element implementation for the clamped biharmonic formulation
+- `scripts/chladni_to_cone_prototype.py` (18 KB) — projection of flat-plate Chladni patterns onto cipher's cone geometry
+
+**Formulations supported:**
+- A: membrane / Helmholtz (-Δu = λu, u = 0 on boundary)
+- B: plate_simply_supported (squared-membrane biharmonic)
+- C: plate_clamped (Ciarlet-Raviart mixed biharmonic; uses HCT C1 element)
+
+**Element orders:** P1 (default, linear triangles) and P2 (quadratic Lagrange, 6-node). Note: P2 falls back to P1 for the clamped formulation with documented warning, because K M⁻¹ K composition with P2 mass-lumping has not been independently verified.
+
+**Edge clamping (A5a upgrade):** Original solver tagged only the n polygon vertices as boundary. The instrument-grade version accepts `boundary_resolution` and subdivides each chord into that many segments, tagging all those nodes boundary. `boundary_resolution=1` reproduces legacy behavior for back-compat.
+
+**Convergence infrastructure (B1 upgrade):** `convergence_check_ngon` helper runs the same n-gon at a series of `n_radial` values and reports the lowest-K eigenvalues at each resolution, exposing the convergence ladder. User declares convergence when adjacent rungs differ < 1% on the lowest 3–5 modes.
+
+**Citations anchored in script:** Bernadou 1981 (HCT basis), Bernadou 1996 (FEM thin shells), Ciarlet 1978 (FEM elliptic), Clough-Tocher 1965 (original HCT), Dunavant 1985 (triangle quadrature), Leissa 1969 NASA SP-160 (clamped plate tables — used for analytic verification).
+
+## Discipline statement (from the engine itself)
+
+> DISCIPLINE: this is a forward-modelling DISCOVERY tool. It solves the plate and reports what modes it finds; the cipher comparison is computed AFTER, against canonical_pts_regular(n) plus a construction-equality null battery ((n-1)-gon, (n+1)-gon, Fibonacci spiral, random). It is not a cipher falsifier — let the plate produce what it produces.
+
+**Cymatic geometry convention** (per E-1 / Finding 113): the cipher prediction for a 2D vibrating plate is the REGULAR n-gon nodal polygon `canonical_pts_regular(n)` — NOT the 3D bicone-halved `canonical_pts(n)`. The bicone-halved placement is retained only as a comparison/null.
+
+## Proof-of-life and verification
+
+**Heptagon validation (F-CYM-1b origin):** 3/3 validated with construction-equality null. Documented in `external_research/test_f_cym_1b_sim_workdir/heptagon_chladni_fem.py`.
+
+**Per-element side-by-side comparisons** (existing in `analyses/chladni_cone_prototype/`):
+- 28 PNG outputs total
+- 10 flat-plate mode patterns: `chladni_flat_m{0..5}_n{1..2}.png`
+- 10 cone projections: `cone_projection_m{0..5}_n{1..2}.png`
+- Mode survey table: `mode_survey_table.png`
+- 7 side-by-side element comparisons: Z001_H_m0_n1, Z002_He_m1_n1, Z006_C_m3_n1, Z008_O_m4_n1, Z010_Ne_m5_n1, Z018_Ar_m4_n2, Z029_Cu_m5_n2
+
+These 7 element-level comparisons are **the existing proof that Engine 1 produces frequency-distinct patterns per element.** The patterns are NOT all m=2 — they show m=0, 1, 3, 4, 5 nodal arrangements as the cipher-derived (m, n) varies per element.
+
+**F-CYM-1 (open-dish Chladni test) status:** RE-RUN QUEUED per `analyses/f_cym_1_chladni/README_AMENDMENT.txt` — pentagon (n=5) failure flagged as Fibonacci-fallback artifact, NOT real cipher gap; circle failure is real domain bound. Re-run via the simulator-grade engine (Engine 1) is the corrective path.
+
+## Known limitations
+
+1. **P2 element falls back to P1 for clamped formulation.** Per docstring, the clamped biharmonic uses `K M⁻¹ K`, and P2 mass-matrix lumping affects the Ciarlet-Raviart approximation in ways not independently verified. P2 is exposed only for membrane and simply-supported formulations where ratio-of-eigenvalues theorems carry over cleanly.
+2. **No formal `PHASE_N` build log existed prior to this document.** All discipline was captured in the script docstring + the README_AMENDMENT marker in `analyses/f_cym_1_chladni/`. This document is the first standalone engine-1 audit doc.
+3. **Engine 1 is not currently invoked by `per_element_cymatic_runner.py`.** The per-element sweep runs the Phase 1 prototype instead. Wiring Engine 1 into the per-element pipeline is the next concrete step.
+
+## What this engine measures
+
+For a given (n_sides, drive frequency, formulation), the engine reports:
+- Eigenvalues `λ_k` and eigenmodes `u_k(x, y)` on the n-gon plate
+- Nodal-line geometry: where `u_k(x, y) = 0` traces the Chladni nodal pattern
+- Peak positions: local maxima of `|u_k|` (where sand would NOT settle)
+- Construction-equality null: comparison of peak arrangement against canonical_pts_regular(n), (n-1)-gon, (n+1)-gon, Fibonacci spiral, random
+
+**Key property for the per-element question:** different drive frequencies select different (m, n) eigenmodes, and each eigenmode has a visibly distinct nodal pattern. This is the canonical Chladni behavior — exactly what the user noted: *"Different frequencies are well known to create unique patterns to their frequency."*
+
+## Wiring path for per-element integration
+
+To use Engine 1 in the per-element comparison:
+
+1. Load element's drive freqs from `per_element_signatures.csv`
+2. For each freq, identify the (m_u, m_v) the cipher predicts (already in `per_element_signatures.json`)
+3. Call `chladni_ngon_fem` solver with `n_sides = m_u` (or appropriate translation), driving at the cipher freq
+4. Compare resulting nodal pattern against cipher's predicted geometry via `canonical_pts_regular`
+5. Run construction-equality null battery
+6. Render the nodal-pattern PNG + observable JSON
+
+This is the proper Step 3 follow-up.
+
+## Cross-references
+
+- Engine self-doc: `/scripts/chladni_ngon_fem.py` docstring (in-code)
+- Origin solver: `external_research/test_f_cym_1b_sim_workdir/heptagon_chladni_fem.py`
+- Existing element outputs: `Time Ledger Theory/Cipher/v13/analyses/chladni_cone_prototype/`
+- Amendment marker: `Time Ledger Theory/Cipher/v13/analyses/f_cym_1_chladni/README_AMENDMENT.txt`
+- Architecture doc: `[[THREE_ENGINE_ARCHITECTURE_2026-05-26]]`
+- Engine 2 sibling: `[[BUILD_LOG_engine2_faraday_2026-05-26]]`
+- Engine 3 sibling: `[[BUILD_LOG_engine3_fluid_2026-05-26]]`

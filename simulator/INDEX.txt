@@ -1,0 +1,52 @@
+==============================================================================
+Applications/Cymatics — Index
+==============================================================================
+
+Last updated: 2026-05-23
+Path: /Time Ledger Theory/Applications/Cymatics/
+
+------------------------------------------------------------------------------
+What's here
+------------------------------------------------------------------------------
+
+Materials in this folder. See subfolders for detailed indexes. Refer to the master INDEX.txt at the corpus root for the recommended reading order and cross-references.
+
+------------------------------------------------------------------------------
+Subfolders
+------------------------------------------------------------------------------
+
+  audit/  (5 files) — see audit/INDEX.txt
+  basilisk_smoke/  (5 files) — see basilisk_smoke/INDEX.txt
+  hetzner_driver/  (2 files) — see hetzner_driver/INDEX.txt
+
+------------------------------------------------------------------------------
+Contents (18 files)
+------------------------------------------------------------------------------
+
+  README.txt  (     5K)
+  __init__.py  (     1K)
+  cipher_layer_predictions.py  (     9K)
+  contact_angle_table.py  (    17K)
+  convergence.py  (     6K)
+  damping_models.py  (    21K)
+  drives.py  (    16K)
+  eta_frame_io.py  (    37K)
+  eta_frame_schema_v1.json  (     5K)
+  geometry.py  (     7K)
+  meniscus.py  (    28K)
+  nonlinear_coupling.py  (    31K)
+  null_checks.py  (    11K)
+  observables.py  (    19K)
+  substrate_a_torus_faraday.py  (    40K)
+  substrate_b_faraday_phase2.py  (    18K)
+  substrate_c_liquid_cymatic.py  (    59K)
+  torus_eigenmodes.py  (    29K)
+
+------------------------------------------------------------------------------
+Cross-references
+------------------------------------------------------------------------------
+
+  Master INDEX:           /Time Ledger Theory/INDEX.txt
+  Mapping plan:           /Time Ledger Theory/MAPPING_PLAN_2026-05-23.txt
+  Canonical state:        /Time Ledger Theory/Cipher/v13/CANONICAL_STATE.txt
+  Stale docs register:    /Time Ledger Theory/Theory/stale_docs_register.txt

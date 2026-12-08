@@ -1,0 +1,25 @@
+Cipher cymatic eigenmode-match — three-way summary
+====================================================================================
+
+Metric: mean normalized |Re(Y_ℓ^m)|² at prediction points.
+Higher = better alignment with wave-energy concentration.
+Renderings: bicone (sphere), torus (donut), spindle (genus-0 with conical cusp).
+
+  ℓ   m          mode_type     bicone      torus    spindle     winner
+------------------------------------------------------------------------------------
+  1   0     zonal (banded)     0.3333     0.1091     0.0000     bicone
+  1   1  sectoral (petals)     0.3334     0.4455     0.3334      torus
+  2   0     zonal (banded)     0.0156     0.1131     0.1596    spindle
+  2   2  sectoral (petals)     0.2814     0.3970     0.4355    spindle
+  2   1   tesseral (mixed)     0.3751     0.1945     0.1250     bicone
+  3   0     zonal (banded)     0.1914     0.1643     0.1189     bicone
+  3   3  sectoral (petals)     0.2111     0.3538     0.4064    spindle
+  3   1   tesseral (mixed)     0.0124     0.0485     0.1088    spindle
+  4   0     zonal (banded)     0.1014     0.0003     0.0826     bicone
+  4   4  sectoral (petals)     0.3307     0.3153     0.4336    spindle
+  4   1   tesseral (mixed)     0.1304     0.2180     0.0881      torus
+
+Aggregate by mode type:
+               zonal: bicone=0.1604(3), torus=0.0967(0), spindle=0.0903(1)
+            sectoral: bicone=0.2891(0), torus=0.3779(1), spindle=0.4022(3)
+            tesseral: bicone=0.1726(1), torus=0.1537(1), spindle=0.1073(1)

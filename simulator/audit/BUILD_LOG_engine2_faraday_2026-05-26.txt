@@ -1,0 +1,88 @@
+# Engine 2 — Faraday Cymatics — Build Log
+
+**Engine role:** Substrate 2 of 3 in the GWC cymatics architecture. Faraday parametric resonance with nonlinear saturation and optional two-frequency / bicritical drives for accessing the 12-fold quasipattern regime.
+
+**Date this log written:** 2026-05-26
+**Engine first built:** 2026-05-22 (concurrent with the Phase 1 prototype)
+**Phase 2 additive features landed:** 2026-05-22+ (nonlinear cubic saturation, TwoFrequencyDriveSpec)
+
+## What was built
+
+**Primary engine file:** `scripts/cymatic_discovery_simulator/substrate_b_faraday_phase2.py`
+**Dependencies:**
+- `cymatic_discovery_simulator/geometry.py` — TorusGeometry with named presets (3D regime α=36°, 4D regime α=45°)
+- `cymatic_discovery_simulator/drives.py` — SingleFreqDriveSpec, TwoFrequencyDriveSpec, BroadbandDriveSpec
+- `cymatic_discovery_simulator/substrate_a_torus_faraday.py` — base Mathieu integrator and `run_substrate_a` entry point (reused)
+- `cymatic_discovery_simulator/null_checks.py` — construction-equality null battery
+- `_v13_common.canonical_pts_regular` — cipher-comparison default
+
+**Phase 2 ADDITIVE features (over Phase 1 substrate A):**
+1. **Nonlinear saturation.** `SimulationConfig.saturation='cubic'`: a weakly-nonlinear Landau cubic closure replacing Phase 1's `np.clip` blow-up guard. Provides physical amplitude saturation rather than a numerical safety clip. The Phase-1 `saturation='clip'` path is preserved unchanged and remains the default.
+2. **Two-frequency / bicritical drive.** `TwoFrequencyDriveSpec`: two parametric components at f1 and f2 = (m/n)·f1. Anchored to F-CYM-6 finding 79 (VALIDATED 9/9), which established that 12-fold Faraday quasipatterns REQUIRE composite two-frequency drive. Engine 2 lets the simulator REACH the 12-fold regime rather than only catalog it from literature.
+3. **Per-frame azimuthal-symmetry trajectory.** `azimuthal_symmetry_trajectory(state)`: returns P(m, frame) power spectrum, NOT only the time-averaged pattern. Supports the f|t dynamic reading explicitly.
+
+## Discipline statement (from the engine itself)
+
+> Discovery / forward-modelling tool — let the substrate produce what it produces. The drive supplies two parametric tongues; the substrate freely selects which (m_u, m_v) modes grow. No cipher geometry is fed into the initial conditions (initial condition stays small random noise).
+>
+> Cymatic geometry comparison uses canonical_pts_regular(n) (the regular n-gon — the corrected cymatic default), NOT canonical_pts(n).
+>
+> The null_checks.py construction-equality battery is carried on every run.
+>
+> The dynamic / f|t reading is supported — ModalState.A_history is the frame-by-frame modal trajectory.
+
+## Companion falsifier scripts (separate, single-purpose)
+
+These are NOT the engine; they are pre-registered falsifier tests that use Faraday physics:
+
+- `scripts/f_cym_2_knacci_faraday_sheldrake.py` — F-CYM-2 falsifier: do K-nacci-ladder ratio drive pairs preferentially co-occupy Sheldrake 2017's Faraday-resonance structure on a 24.25 mm dish?
+- `scripts/f_cym_6_faraday_12fold_match.py` — F-CYM-6 falsifier: do 12-fold patterns require composite drive (cipher's K-nacci-intruder prediction)? Status: VALIDATED 9/9.
+
+## Predecessor — superseded engine
+
+`scripts/toroidal_faraday_simulator.py` was the **first** Faraday engine attempt (2026-05-20). Its `README_AMENDMENT.txt` documents the supersession:
+
+> **Status:** SUPERSEDED BY NEW DESIGN
+> uses cipher-derived mode selection (m_u = 2ℓ+1) and flat-torus approximation; superseded by cymatic discovery simulator design at tests/test_cymatic_discovery_simulator_description.md
+
+The superseded engine pre-selected modes from cipher's vocabulary; the discovery-simulator design (which became Engine 2) does NOT pre-select — it lets the substrate produce what it produces. This is a discipline upgrade, not a re-implementation in a different language.
+
+**Existing toroidal_faraday_simulator outputs are preserved at `analyses/toroidal_faraday_simulator/`** (18 files: 4 animated GIFs for m=3,5,7 cipher-predicted modes; 6 3D mode renders labeled p-shell TRIGONAL, d-shell PENTAGON, f-shell HEPTAGON; 6 top-view renders; summary.txt). Per `[[feedback_falsifiers_are_direction_not_failure]]`, these are kept as audit record — but with shell-language labels in their filenames that we should now read as cipher-internal (m, n) tags, not as "atomic orbital" claims.
+
+## Known limitations
+
+1. **Substrate A's |η|² Fourier doubling bug is inherited.** Per `BUILD_LOG_PHASE_1.txt` Known Limitation #1: `|cos(m·u)|² = (1+cos(2m·u))/2` — a dominant surface m=1 reads as m=2 in the symmetry observable. Engine 2 imports `run_substrate_a` from the Phase 1 prototype and therefore picks up the same observable. The Phase 1 log specified the fix (compute Fourier on η, not |η|², at a representative time snapshot) but the fix was not implemented. **This is the load-bearing bug that produces "everything looks like m=2" in the 118-element prototype sweep.**
+2. **Flat-torus eigenmode approximation valid in r ≪ R; at α=36° we have r/R = 0.579, well outside the limit.** Engine 2 inherits Phase 1's `k² = (m_u/R)² + (m_v/r)²` flat-torus formula. Curvature correction is queued for Phase 3 of the discovery simulator.
+3. **Engine 2 is not currently invoked by `per_element_cymatic_runner.py`.** The `run_substrate_b_for_element()` function in the runner imports `run_substrate_a` (the Phase 1 prototype) and passes a `TwoFrequencyDriveSpec` to it. Engine 2's actual nonlinear-saturation code path is not exercised by the per-element sweep. The 118-element `substrate_b_faraday_composite/` output dirs are mis-labeled — they are Phase 1 substrate A driven by a two-freq spec, not Engine 2.
+4. **No formal `BUILD_LOG_PHASE_N.txt` existed for Engine 2 prior to this document.** Discipline was captured in `audit/a5b_meniscus_self_test.py` and `audit/a5b_substrate_smoke.py` self-tests, and in the engine's own docstring.
+
+## What this engine measures
+
+For a given (TorusGeometry, drive_spec, time horizon):
+- Per-mode amplitude history `A_{m_u, m_v}(t)` (Mathieu evolution under composite drive)
+- Time-averaged surface |η|² pattern (the classical cymatic figure) **— affected by the doubling bug**
+- Per-frame azimuthal Fourier spectrum P(m, frame) — f|t dynamic reading
+- Construction-equality nulls vs canonical_pts_regular(n)
+- Verdict against pre-registered F-CYM-N predictions
+
+## Wiring path for per-element integration
+
+To use Engine 2 in the per-element comparison:
+
+1. Apply the substrate-A observable fix FIRST (compute symmetry from signed η, not |η|²) — without this, Engine 2's two-freq drive will still report m=2 for everything because of the inherited doubling bug.
+2. For each element's cipher drive freq f, build TwoFrequencyDriveSpec(f1=f, m_ratio=3, n_ratio=2) (Edwards-Fauve 3:2 — already standardized in the per-element runner)
+3. Run `substrate_b_faraday_phase2.main()` per element, not `run_substrate_a` with composite drive
+4. Extract `dominant_m_signed` (NOT `dominant_m_unsigned`) from azimuthal_symmetry_trajectory
+5. Run null battery
+
+This is contingent on the doubling-bug fix.
+
+## Cross-references
+
+- Engine self-doc: `/scripts/cymatic_discovery_simulator/substrate_b_faraday_phase2.py` docstring
+- Phase 1 prototype + the doubling bug: `[[BUILD_LOG_PHASE_1]]` § Known Limitations #1
+- F-CYM-6 finding 79 (12-fold composite drive): `findings/79_*`
+- Superseded predecessor: `analyses/toroidal_faraday_simulator/README_AMENDMENT.txt`
+- Architecture doc: `[[THREE_ENGINE_ARCHITECTURE_2026-05-26]]`
+- Engine 1 sibling: `[[BUILD_LOG_engine1_chladni_2d_plate_2026-05-26]]`
+- Engine 3 sibling: `[[BUILD_LOG_engine3_fluid_2026-05-26]]`

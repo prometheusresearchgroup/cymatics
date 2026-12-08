@@ -1,0 +1,28 @@
+==============================================================================
+Applications/Cymatics/basilisk_smoke — Index
+==============================================================================
+
+Last updated: 2026-05-23
+Path: /Time Ledger Theory/Applications/Cymatics/basilisk_smoke/
+
+------------------------------------------------------------------------------
+What's here
+------------------------------------------------------------------------------
+
+Materials in this folder. See subfolders for detailed indexes. Refer to the master INDEX.txt at the corpus root for the recommended reading order and cross-references.
+
+------------------------------------------------------------------------------
+Subfolders
+------------------------------------------------------------------------------
+
+  smoke_water_2d/  (2 files) — see smoke_water_2d/INDEX.txt
+  smoke_water_3d/  (2 files) — see smoke_water_3d/INDEX.txt
+
+------------------------------------------------------------------------------
+Cross-references
+------------------------------------------------------------------------------
+
+  Master INDEX:           /Time Ledger Theory/INDEX.txt
+  Mapping plan:           /Time Ledger Theory/MAPPING_PLAN_2026-05-23.txt
+  Canonical state:        /Time Ledger Theory/Cipher/v13/CANONICAL_STATE.txt
+  Stale docs register:    /Time Ledger Theory/Theory/stale_docs_register.txt

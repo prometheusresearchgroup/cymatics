@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+*.npy
+*.npz
+*.h5
+*.nc

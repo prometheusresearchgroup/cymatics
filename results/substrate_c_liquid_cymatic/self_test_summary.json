@@ -1,0 +1,478 @@
+{
+  "application": "GWC cymatics \u2014 liquid substrate 3 of 3",
+  "vessel": {
+    "R_m": 0.05,
+    "h_m": 0.01,
+    "g_m_s2": 9.81
+  },
+  "tests": {
+    "test1_water_faraday": {
+      "pass": true,
+      "drive_freq_hz": 30.0,
+      "k_F_per_m": 406.494398541191,
+      "dominant_m": 6,
+      "top5_modes": [
+        {
+          "m": 6,
+          "n": 4,
+          "f0_hz": 14.996500468025195,
+          "amp": 2.3748823666652556e-05
+        },
+        {
+          "m": 6,
+          "n": 1,
+          "f0_hz": 7.843760993513761,
+          "amp": 9.349915195181307e-07
+        },
+        {
+          "m": 1,
+          "n": 1,
+          "f0_hz": 3.579798966136123,
+          "amp": 7.807235777069319e-07
+        },
+        {
+          "m": 0,
+          "n": 2,
+          "f0_hz": 4.898368640717754,
+          "amp": 4.831686644101677e-07
+        },
+        {
+          "m": 3,
+          "n": 1,
+          "f0_hz": 5.514341080585618,
+          "amp": 4.178763100684946e-07
+        }
+      ]
+    },
+    "test2_viscosity_sweep": {
+      "pass": true,
+      "drive_freq_hz": 25.0,
+      "drive_amp_m_s2": 4.0,
+      "drive_cutoff_s": 3.0,
+      "t_end_s": 6.0,
+      "saturation": "cubic",
+      "decay_ratio_band": "mu in [1e-2, 1.4] Pa\u00b7s",
+      "decay_ratio_band_mean": 1.3234539122088091,
+      "decay_ratio_band_min": 0.04721322949874949,
+      "decay_ratio_band_max": 1.968521212964524,
+      "high_mu_overdamps_pattern": true,
+      "runs": [
+        {
+          "mu_Pa_s": 0.001,
+          "nu_m2_s": 1.002004008016032e-06,
+          "mid_drive_energy_sum_A_sq": 1.1903375224643058e-06,
+          "max_amp": 0.0009516472042028249,
+          "dominant_m": 3,
+          "decay_n_modes_fit": 21,
+          "decay_mean_ratio": 1.9759934243986599,
+          "predicted_gammas": [
+            {
+              "m": 0,
+              "n": 4,
+              "gamma_predicted_per_s": 0.11145513781680146,
+              "gamma_measured_per_s": 0.2290901937136673
+            },
+            {
+              "m": 3,
+              "n": 4,
+              "gamma_predicted_per_s": 0.21098264870140937,
+              "gamma_measured_per_s": 0.4126467234748536
+            },
+            {
+              "m": 4,
+              "n": 4,
+              "gamma_predicted_per_s": 0.24875531853136387,
+              "gamma_measured_per_s": 0.5017702806958224
+            },
+            {
+              "m": 5,
+              "n": 3,
+              "gamma_predicted_per_s": 0.1975915560186374,
+              "gamma_measured_per_s": 0.37677832878580264
+            },
+            {
+              "m": 5,
+              "n": 4,
+              "gamma_predicted_per_s": 0.28877393340260704,
+              "gamma_measured_per_s": 0.5954506048489447
+            }
+          ]
+        },
+        {
+          "mu_Pa_s": 0.01,
+          "nu_m2_s": 1.0020040080160322e-05,
+          "mid_drive_energy_sum_A_sq": 3.1678852127893076e-07,
+          "max_amp": 0.0006537466512270275,
+          "dominant_m": 1,
+          "decay_n_modes_fit": 21,
+          "decay_mean_ratio": 1.9546272941631542,
+          "predicted_gammas": [
+            {
+              "m": 0,
+              "n": 2,
+              "gamma_predicted_per_s": 0.2442586159812592,
+              "gamma_measured_per_s": 0.421341687270814
+            },
+            {
+              "m": 0,
+              "n": 4,
+              "gamma_predicted_per_s": 1.1145513781680148,
+              "gamma_measured_per_s": 2.2454076737517963
+            },
+            {
+              "m": 1,
+              "n": 1,
+              "gamma_predicted_per_s": 0.11769114743185485,
+              "gamma_measured_per_s": 0.24423015563324538
+            },
+            {
+              "m": 3,
+              "n": 1,
+              "gamma_predicted_per_s": 0.32630433521603475,
+              "gamma_measured_per_s": 0.6386019993538501
+            },
+            {
+              "m": 3,
+              "n": 4,
+              "gamma_predicted_per_s": 2.1098264870140935,
+              "gamma_measured_per_s": 4.199781644718264
+            }
+          ]
+        },
+        {
+          "mu_Pa_s": 0.1,
+          "nu_m2_s": 0.0001002004008016032,
+          "mid_drive_energy_sum_A_sq": 1.306103652920735e-15,
+          "max_amp": 2.5343569248188207e-06,
+          "dominant_m": 1,
+          "decay_n_modes_fit": 6,
+          "decay_mean_ratio": 1.968521212964524,
+          "predicted_gammas": [
+            {
+              "m": 0,
+              "n": 1,
+              "gamma_predicted_per_s": 0.4635820411179785,
+              "gamma_measured_per_s": 0.9509330317833883
+            },
+            {
+              "m": 0,
+              "n": 2,
+              "gamma_predicted_per_s": 2.442586159812592,
+              "gamma_measured_per_s": 4.8224876920221735
+            },
+            {
+              "m": 1,
+              "n": 1,
+              "gamma_predicted_per_s": 1.1769114743185485,
+              "gamma_measured_per_s": 2.3591415501746043
+            },
+            {
+              "m": 1,
+              "n": 2,
+              "gamma_predicted_per_s": 3.9453672402160005,
+              "gamma_measured_per_s": 7.291839678340674
+            },
+            {
+              "m": 2,
+              "n": 1,
+              "gamma_predicted_per_s": 2.1141977095922555,
+              "gamma_measured_per_s": 4.230215065584013
+            }
+          ]
+        },
+        {
+          "mu_Pa_s": 1.4,
+          "nu_m2_s": 0.0014028056112224449,
+          "mid_drive_energy_sum_A_sq": 9.344527524611184e-19,
+          "max_amp": 2.622853188603008e-06,
+          "dominant_m": 7,
+          "decay_n_modes_fit": 51,
+          "decay_mean_ratio": 0.04721322949874949,
+          "predicted_gammas": [
+            {
+              "m": 0,
+              "n": 2,
+              "gamma_predicted_per_s": 34.19620623737629,
+              "gamma_measured_per_s": 7.316528794395281
+            },
+            {
+              "m": 0,
+              "n": 3,
+              "gamma_predicted_per_s": 84.04153066691242,
+              "gamma_measured_per_s": 5.903465221199862
+            },
+            {
+              "m": 0,
+              "n": 4,
+              "gamma_predicted_per_s": 156.03719294352203,
+              "gamma_measured_per_s": 5.189767194565981
+            },
+            {
+              "m": 1,
+              "n": 1,
+              "gamma_predicted_per_s": 16.476760640459677,
+              "gamma_measured_per_s": 8.871884503633224
+            },
+            {
+              "m": 1,
+              "n": 2,
+              "gamma_predicted_per_s": 55.235141363024006,
+              "gamma_measured_per_s": 6.520417593989554
+            }
+          ]
+        },
+        {
+          "mu_Pa_s": 10.0,
+          "nu_m2_s": 0.01002004008016032,
+          "mid_drive_energy_sum_A_sq": 1.967494795419691e-12,
+          "max_amp": 2.6937063172735794e-06,
+          "dominant_m": 7,
+          "decay_n_modes_fit": 52,
+          "decay_mean_ratio": 0.0013456112859184044,
+          "predicted_gammas": [
+            {
+              "m": 0,
+              "n": 1,
+              "gamma_predicted_per_s": 46.358204111797846,
+              "gamma_measured_per_s": 1.1642932965376807
+            },
+            {
+              "m": 0,
+              "n": 2,
+              "gamma_predicted_per_s": 244.2586159812592,
+              "gamma_measured_per_s": 0.9704749084374525
+            },
+            {
+              "m": 0,
+              "n": 3,
+              "gamma_predicted_per_s": 600.296647620803,
+              "gamma_measured_per_s": 0.8122496427700722
+            },
+            {
+              "m": 0,
+              "n": 4,
+              "gamma_predicted_per_s": 1114.5513781680145,
+              "gamma_measured_per_s": 0.7206456824701989
+            },
+            {
+              "m": 1,
+              "n": 1,
+              "gamma_predicted_per_s": 117.69114743185483,
+              "gamma_measured_per_s": 1.077129759763603
+            }
+          ]
+        },
+        {
+          "mu_Pa_s": 100.0,
+          "nu_m2_s": 0.10020040080160321,
+          "mid_drive_energy_sum_A_sq": 2.8781357346751778e-11,
+          "max_amp": 2.709402253174036e-06,
+          "dominant_m": 6,
+          "decay_n_modes_fit": 52,
+          "decay_mean_ratio": 1.3418830775050517e-05,
+          "predicted_gammas": [
+            {
+              "m": 0,
+              "n": 1,
+              "gamma_predicted_per_s": 463.5820411179785,
+              "gamma_measured_per_s": 0.11570529593764159
+            },
+            {
+              "m": 0,
+              "n": 2,
+              "gamma_predicted_per_s": 2442.586159812592,
+              "gamma_measured_per_s": 0.09695209379109834
+            },
+            {
+              "m": 0,
+              "n": 3,
+              "gamma_predicted_per_s": 6002.966476208031,
+              "gamma_measured_per_s": 0.08119774088786373
+            },
+            {
+              "m": 0,
+              "n": 4,
+              "gamma_predicted_per_s": 11145.513781680147,
+              "gamma_measured_per_s": 0.07205302788898843
+            },
+            {
+              "m": 1,
+              "n": 1,
+              "gamma_predicted_per_s": 1176.9114743185485,
+              "gamma_measured_per_s": 0.10746901645808946
+            }
+          ]
+        }
+      ]
+    },
+    "test3_twofreq_twelvefold": {
+      "pass": true,
+      "f0_m4_hz": 6.3340911021959,
+      "f0_m6_hz": 7.843760993513761,
+      "ratio_target": 1.2383404133222033,
+      "runs_tried": [
+        {
+          "m_ratio": 5,
+          "n_ratio": 4,
+          "f1_hz": 12.6681822043918,
+          "f2_hz": 15.835227755489749,
+          "amp1": 3.0,
+          "amp2": 3.0,
+          "detector": {
+            "twelvefold_regime": false,
+            "azimuthal_power_frac_m4": 0.3365239396376305,
+            "azimuthal_power_frac_m6": 0.049377548594221006,
+            "azimuthal_power_frac_m12": 3.3544243274885586e-09,
+            "dominant_m": 1,
+            "d4_tongue_present": true,
+            "d6_tongue_present": false,
+            "superlattice_order_lcm": 12,
+            "canonical_pts_regular_12_angles": [
+              0.0,
+              0.5235987755982988,
+              1.0471975511965976,
+              1.5707963267948966,
+              2.0943951023931953,
+              2.617993877991494,
+              3.141592653589793,
+              3.6651914291880914,
+              4.1887902047863905,
+              4.71238898038469,
+              5.235987755982988,
+              5.759586531581287
+            ],
+            "comparison_geometry": "canonical_pts_regular(12)  (NOT canonical_pts)"
+          }
+        },
+        {
+          "m_ratio": 5,
+          "n_ratio": 4,
+          "f1_hz": 12.6681822043918,
+          "f2_hz": 15.835227755489749,
+          "amp1": 2.0,
+          "amp2": 4.0,
+          "detector": {
+            "twelvefold_regime": true,
+            "azimuthal_power_frac_m4": 0.0885620378652931,
+            "azimuthal_power_frac_m6": 0.24628774076277674,
+            "azimuthal_power_frac_m12": 7.193867720092667e-09,
+            "dominant_m": 3,
+            "d4_tongue_present": true,
+            "d6_tongue_present": true,
+            "superlattice_order_lcm": 12,
+            "canonical_pts_regular_12_angles": [
+              0.0,
+              0.5235987755982988,
+              1.0471975511965976,
+              1.5707963267948966,
+              2.0943951023931953,
+              2.617993877991494,
+              3.141592653589793,
+              3.6651914291880914,
+              4.1887902047863905,
+              4.71238898038469,
+              5.235987755982988,
+              5.759586531581287
+            ],
+            "comparison_geometry": "canonical_pts_regular(12)  (NOT canonical_pts)"
+          }
+        }
+      ]
+    },
+    "test4_material_presets": {
+      "pass": true,
+      "drive_freq_hz": 30.0,
+      "presets": {
+        "water": {
+          "rho": 998.0,
+          "sigma": 0.0728,
+          "mu": 0.001,
+          "dominant_m": 6,
+          "top_mode": {
+            "m": 6,
+            "n": 4,
+            "amp": 6.950892924914324e-06
+          },
+          "finite": true
+        },
+        "silicone_oil_10cs": {
+          "rho": 935.0,
+          "sigma": 0.0201,
+          "mu": 0.00935,
+          "dominant_m": 2,
+          "top_mode": {
+            "m": 0,
+            "n": 1,
+            "amp": 1.1004361143276563e-06
+          },
+          "finite": true
+        },
+        "glycerin": {
+          "rho": 1260.0,
+          "sigma": 0.063,
+          "mu": 1.4,
+          "dominant_m": 9,
+          "top_mode": {
+            "m": 9,
+            "n": 4,
+            "amp": 2.1521720730944224e-17
+          },
+          "finite": true
+        },
+        "mercury": {
+          "rho": 13534.0,
+          "sigma": 0.487,
+          "mu": 0.0015,
+          "dominant_m": 9,
+          "top_mode": {
+            "m": 9,
+            "n": 4,
+            "amp": 0.0006753767365175403
+          },
+          "finite": true
+        },
+        "galinstan": {
+          "rho": 6440.0,
+          "sigma": 0.535,
+          "mu": 0.0024,
+          "dominant_m": 8,
+          "top_mode": {
+            "m": 8,
+            "n": 3,
+            "amp": 1.498243967471097e-05
+          },
+          "finite": true
+        }
+      }
+    },
+    "test5_null_checks_battery": {
+      "pass": true,
+      "checks": {
+        "peaks_random_uniform": {
+          "label": "random_uniform_peaks",
+          "cipher_score": 0.0,
+          "null_score": 0.6954122074772326,
+          "cipher_beats_null": true,
+          "margin": 0.6954122074772326,
+          "notes": "N_random=2000 uniformly random u-arrangements of n=6 peaks. Lower residual = better; cipher is better."
+        },
+        "symmetry_noncipher": {
+          "label": "noncipher_m",
+          "cipher_score": 0.00034122876928005904,
+          "null_score": 5.695962366268102e-05,
+          "cipher_beats_null": true,
+          "margin": 0.00028426914561737804,
+          "notes": "Cipher m's for 3D_regime=(3, 5, 7) vs non-cipher m's=(4, 8, 9, 10). Higher fractional power = better."
+        }
+      }
+    }
+  },
+  "overall_pass": true,
+  "test_status": {
+    "1 water_faraday": true,
+    "2 viscosity_sweep": true,
+    "3 twofreq_twelvefold": true,
+    "4 material_presets": true,
+    "5 null_checks_battery": true
+  }
+}

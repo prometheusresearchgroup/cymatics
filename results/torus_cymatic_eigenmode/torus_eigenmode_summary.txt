@@ -1,0 +1,37 @@
+Torus cymatic eigenmode test
+========================================================================
+
+Test: cipher_pts_toroidal vertices vs flat-torus eigenmodes cos(m·u + n·v).
+Score = mean |cos|² at vertices (max = 1).
+
+ ell    n  m_natural      (m,n)    score
+--------------------------------------------------
+   1    6          3 (3,0):>10   1.0000
+   1    6          3 (0,1):>10   0.0000
+   1    6          3 (3,1):>10   0.0000
+   1    6          3 (3,2):>10   1.0000
+   1    6          3 (3,-1):>10   0.0000
+   1    6          3 (1,1):>10   0.5000
+   2   10          5 (5,0):>10   1.0000
+   2   10          5 (0,1):>10   0.0000
+   2   10          5 (5,1):>10   0.0000
+   2   10          5 (5,2):>10   1.0000
+   2   10          5 (5,-1):>10   0.0000
+   2   10          5 (1,1):>10   0.5000
+   3   14          7 (7,0):>10   1.0000
+   3   14          7 (0,1):>10   0.0000
+   3   14          7 (7,1):>10   0.0000
+   3   14          7 (7,2):>10   1.0000
+   3   14          7 (7,-1):>10   0.0000
+   3   14          7 (1,1):>10   0.5000
+
+Interpretation:
+  * (m_natural, 0) = pure toroidal mode with m-fold azimuthal
+    cipher predicts (2ℓ+1) toroidal positions; should score ~1.0
+    if cipher matches torus toroidal eigenmode antinodes.
+  * (m_natural, 1) = mixed mode (one poloidal node)
+    cipher has 2 poloidal positions; (m, 1) has 1 node along tube.
+    Could be high or low score depending on alignment.
+  * (0, 1) = pure poloidal mode
+    cipher has 2 poloidal positions at v=π/2 and v=3π/2.
+    cos(v) at these = 0 (both at v near ±π/2), so score should be ~0.
